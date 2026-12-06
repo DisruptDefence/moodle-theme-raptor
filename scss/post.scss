@@ -15,21 +15,37 @@
 }
 
 // Topo texture background on ALL pages (light and dark theme) - light grey, no blue tint
-body::before {
+// MUST be on <html> not <body> so body can be transparent
+html::before {
     content: "";
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    background-color: $rp-black;  // Black base in dark mode
     background-image: url([[pix:theme_raptor|topo]]);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    opacity: 0.035;  // Light grey topo texture on all pages
+    opacity: 1;  // Full opacity, texture is light
     filter: grayscale(100%);  // Remove any color, keep it grey
     z-index: -1;
     pointer-events: none;
+}
+
+// Topo texture visibility adjustment
+html::before {
+    // Dark theme gets the texture on black
+    background-blend-mode: normal;
+}
+
+[data-bs-theme="dark"] html::before {
+    background-color: $rp-black;
+}
+
+html:not([data-bs-theme="dark"])::before {
+    background-color: $lt-paper;
 }
 
 // RAPTOR brand (guide 0.3): Ink page, Navy bands with a 1 px steel edge, bright Blue only for buttons, links and focus.
@@ -489,8 +505,9 @@ body.pagelayout-login #page .login-layout-left {
     .activity-item { background-color: $rp-carbon; border-color: $rp-steel; }
     .form-check-input:checked { background-color: $tak-blue-strong; border-color: $tak-blue-strong; }
     .navbar:not(.fixed-top) { background-color: $rp-carbon !important; }
-    // Dark theme: no blue tint, just pure black to show grey topo
-    #page, #page.drawers, body { background-color: $rp-black; }
+    // Dark theme: transparent to show topo through
+    body { background-color: transparent; }
+    #page, #page.drawers { background-color: transparent; }
     // All content regions transparent to show topo on dashboard and course pages
     #page-content, #region-main-box, #region-main, .block-region { background-color: transparent; }
     // Drawers with light grey borders (no blue tint)

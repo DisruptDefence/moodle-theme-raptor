@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_raptor';
-$plugin->version   = 2026120610;  // Bumped for topo line + transparency fixes
-$plugin->release   = '0.4.3';
+$plugin->version   = 2026120611;  // Fixed black overlay blocking topo texture
+$plugin->release   = '0.4.4';
 $plugin->requires  = 2026100200;     // Moodle 5.3.
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->dependencies = ['theme_boost' => 2026100500];
