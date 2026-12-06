@@ -402,64 +402,69 @@ body nav.navbar.fixed-top {
 }
 // Moodle course cards with color backgrounds (dashboard and course overview)
 [data-bs-theme="dark"] {
-    .coursebox, .course-listitem, .course-summaryitem {
+    .coursebox,
+    .course-listitem,
+    .course-summaryitem {
         background: rgba(13, 14, 16, 0.6) !important;
         border: 1px solid var(--rp-steel);
         border-radius: 8px;
         padding: 1rem;
         transition: all 100ms linear;
-
-        &:hover {
-            background: rgba(13, 14, 16, 0.8) !important;
-            border-color: var(--rp-accent);
-        }
+    }
+    .coursebox:hover,
+    .course-listitem:hover,
+    .course-summaryitem:hover {
+        background: rgba(13, 14, 16, 0.8) !important;
+        border-color: var(--rp-accent);
     }
 
-    // Activity/module cards in course view
-    .activity-item, .activity {
+    .activity-item,
+    .activity {
         background: rgba(13, 14, 16, 0.5);
         border: 1px solid var(--rp-steel);
         border-radius: 8px;
         padding: 0.75rem;
         margin-bottom: 0.5rem;
-
-        &:hover {
-            background: rgba(13, 14, 16, 0.7);
-            border-color: var(--rp-accent);
-        }
+    }
+    .activity-item:hover,
+    .activity:hover {
+        background: rgba(13, 14, 16, 0.7);
+        border-color: var(--rp-accent);
     }
 }
 
-html:not([data-bs-theme="dark"]) {
-    .coursebox, .course-listitem, .course-summaryitem {
-        background: rgba(255, 255, 255, 0.9) !important;
-        border: 1px solid $lt-field;
-        border-radius: 8px;
-        padding: 1rem;
-        transition: all 100ms linear;
+.coursebox,
+.course-listitem,
+.course-summaryitem {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid $lt-field;
+    border-radius: 8px;
+    padding: 1rem;
+    transition: all 100ms linear;
+}
+.coursebox:hover,
+.course-listitem:hover,
+.course-summaryitem:hover {
+    background: rgba(248, 249, 250, 0.95) !important;
+    border-color: var(--rp-accent);
+}
 
-        &:hover {
-            background: rgba(248, 249, 250, 0.95) !important;
-            border-color: var(--rp-accent);
-        }
-    }
-
-    .activity-item, .activity {
-        background: rgba(255, 255, 255, 0.8);
-        border: 1px solid $lt-field;
-        border-radius: 8px;
-        padding: 0.75rem;
-        margin-bottom: 0.5rem;
-
-        &:hover {
-            background: rgba(248, 249, 250, 0.9);
-            border-color: var(--rp-accent);
-        }
-    }
+.activity-item,
+.activity {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid $lt-field;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.activity-item:hover,
+.activity:hover {
+    background: rgba(248, 249, 250, 0.9);
+    border-color: var(--rp-accent);
 }
 
 // Hide empty section 0 (General) in GOVERN² training courses
-.format-topics .section.main#section-0:not(:has(.activity)) {
+.format-topics .section.main#section-0:empty {
     display: none;
 }
 .govern-training {
@@ -938,15 +943,14 @@ html:not([data-bs-theme="dark"]) {
 // deck has a fixed height: top bar, breadcrumb, then stage + navigation centred in the rest of the window. No scrollIntoView needed.
 @keyframes rp-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rp-failsafe { to { display: block; } }
-$rp-slides-scope: 'body.path-mod-page.rp-slides, body.path-mod-page:not(.editing):not(.rp-ready):has(#region-main .govern-training)';
-:is(#{$rp-slides-scope}) {
+body.path-mod-page.rp-slides {
     #page-header .page-context-header, #page-header .page-header-headings, .secondary-navigation, .activity-header, .modified { display: none !important; }
     #page-header { margin-bottom: 0; }
     #page.drawers .main-inner { margin-top: 8px; padding-top: 4px; padding-bottom: 12px; }
     #region-main { padding-top: 0; }
     .rp-deck { height: calc(100vh - 135px); min-height: 360px; }
 }
-body.path-mod-page:not(.editing):not(.rp-ready):has(#region-main .govern-training) #region-main .govern-training:not(.rp-deck) {
+body.path-mod-page.rp-slides:not(.editing):not(.rp-ready) #region-main .govern-training:not(.rp-deck) {
     display: none; animation: rp-failsafe 0s 2.5s forwards;
 }
 body.rp-present .rp-deck { height: auto; min-height: 0; }
