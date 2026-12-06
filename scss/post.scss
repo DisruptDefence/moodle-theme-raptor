@@ -408,8 +408,23 @@ body.pagelayout-login #page .login-layout-left {
 
 // GOVERN² training content (pages built by local_governtraining).
 // Classification markings hidden per user request 2026-12-06
-.govern-marking {
-    display: none;
+// Hide .govern-marking (from training content) and .lc/.lc-pill (from local_classification plugin)
+.govern-marking,
+.lc,
+.lc-top,
+.lc-bottom,
+.lc-pill,
+.lc-anchor,
+#local-classification {
+    display: none !important;
+}
+// Also prevent body padding that the plugin adds
+body:has(.lc-top),
+body.lc-strip {
+    padding-top: 0 !important;
+}
+nav.navbar.fixed-top {
+    top: 0 !important;
 }
 // Hide empty section 0 (General) in GOVERN² training courses
 .format-topics .section.main#section-0:not(:has(.activity)) {
