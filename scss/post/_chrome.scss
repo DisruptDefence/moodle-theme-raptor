@@ -100,10 +100,13 @@ body:not(.pagelayout-login) #page-header h1 { text-transform: none; letter-spaci
 // Page frame. The wrappers stay transparent so the topo texture shows around and between the panels; cards may be opaque.
 #page, #page.drawers, #page-content, #region-main-box, #region-main { background-color: transparent; }
 body { background-color: var(--bs-body-bg); }
-#page.drawers .main-inner { border-radius: var(--rp-r-card); background-color: transparent; border: 1px solid var(--bs-border-color); box-shadow: none; }
+#page.drawers .main-inner { border-radius: var(--rp-r-card); background-color: var(--rp-card); border: 1px solid var(--bs-border-color); box-shadow: none; }
 #page.drawers { gap: 12px; }
 #page.drawers .drawer { margin-right: 0; }
-.drawer, .drawer-primary, .drawer-right, .courseindex { background-color: transparent !important; border: 1px solid var(--bs-border-color); box-shadow: none; border-radius: var(--rp-r-card); }
+// The left menu sits 12px further left so a gap separates it from the main card; both panels carry the card colour (Carbon in dark).
+body.limitedwidth .drawer.drawer-left.show { translate: -12px 0; }
+body:not(.limitedwidth) .drawer.drawer-left.show { width: 273px; max-width: 273px; }
+.drawer, .drawer-primary, .drawer-right, .courseindex { background-color: var(--rp-card) !important; border: 1px solid var(--bs-border-color); box-shadow: none; border-radius: var(--rp-r-card); }
 .courseindex .courseindex-item { border-radius: var(--rp-r-item); }
 .courseindex .courseindex-item.pageitem, .courseindex-item.pageitem { background-color: var(--rp-card); border: 1px solid var(--bs-border-color); }
 .drawer .btn, .drawer-toggler .btn { background-color: var(--rp-card); }
@@ -126,4 +129,14 @@ select:-webkit-autofill {
     -webkit-text-fill-color: var(--bs-body-color, #0f172b) !important;
     caret-color: var(--bs-body-color, #0f172b);
     transition: background-color 600000s 0s;
+}
+
+// Breadcrumb on the title's line: the heading row moves first and the breadcrumb row shares the line, so no vertical space is lost.
+#page-header > .w-100 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+#page-header > .w-100 > .d-flex:has(h1) { order: -1; flex: 0 1 auto; min-width: 0; }
+#page-header > .w-100 > .d-flex:has(#page-navbar) { flex: 1 1 280px; min-width: 0; justify-content: flex-end; }
+#page-header #page-navbar { min-width: 0; flex: 1 1 auto; }
+#page-header #page-navbar .breadcrumb { margin-bottom: 0; flex-wrap: nowrap; min-width: 0; justify-content: flex-end; white-space: nowrap;
+    li { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    li:last-child { flex: 0 0 auto; }
 }

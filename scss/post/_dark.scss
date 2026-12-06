@@ -39,12 +39,11 @@
     // No blue tint, pure black page; the wrappers stay transparent so the grey topo shows (see _chrome).
     body { background-color: $rp-black; }
     .block-region { background-color: transparent; }
-    // Drawers: transparent with a neutral hairline.
+    // Drawers: Carbon with a neutral hairline.
     .drawer, .drawer-primary, .drawer-right, .courseindex {
         border: 1px solid $rp-steel;
     }
     .drawer, #page.drawers .main-inner { border-color: $rp-steel; }
-    #page.drawers .drawer { margin-left: -6px; }  // Move left drawer 6px to the left
     .govern-training aside.callout-warning, .govern-training aside.callout-caution { background: #362607; border-color: #F4BF3F; }
     .govern-training aside.callout-security { background: #38191E; border-color: #F57597; }
     .govern-training aside.callout-tip { background: #152A16; border-color: #67BB6B; }

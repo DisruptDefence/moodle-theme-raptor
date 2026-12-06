@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_raptor';
-$plugin->version   = 2026120700;  // 0.5.0: Cloud TAK app format across Moodle; post.scss split into scss/post/ partials.
-$plugin->release   = '0.5.0';
+$plugin->version   = 2026120701;  // Menu gap, card backgrounds, breadcrumb on the title line.
+$plugin->release   = '0.5.1';
 $plugin->requires  = 2026100200;     // Moodle 5.3.
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->dependencies = ['theme_boost' => 2026100500];
