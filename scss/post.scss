@@ -269,6 +269,7 @@ a:focus-visible {
 
 #page.drawers .main-inner {
     border-radius: 4px;
+    background-color: transparent;  // Show topo through on all pages
 }
 .text-muted,
 .dimmed_text {
@@ -502,7 +503,7 @@ body.pagelayout-login #page .login-layout-left {
     .navbar.fixed-top [data-toggler="drawers"], .navbar.fixed-top [data-toggler="drawers"] .icon, .navbar.fixed-top .navbar-toggler { color: $rp-frost; }
     .navbar.fixed-top .navbar-toggler-icon { filter: none; }
     .dropdown-item.active, .dropdown-item:active { background-color: $rp-graphite; color: $rp-frost; }
-    .activity-item { background-color: $rp-carbon; border-color: $rp-steel; }
+    .activity-item { background-color: rgba(13, 14, 16, 0.85); border-color: $rp-steel; }  // Semi-transparent to show topo
     .form-check-input:checked { background-color: $tak-blue-strong; border-color: $tak-blue-strong; }
     .navbar:not(.fixed-top) { background-color: $rp-carbon !important; }
     // Dark theme: transparent to show topo through
@@ -518,7 +519,7 @@ body.pagelayout-login #page .login-layout-left {
     }
     .drawer, #page.drawers .main-inner { border-color: $rp-steel; }
     #page.drawers .main-inner {
-        background-color: rgba(13, 14, 16, 0.95);
+        background-color: transparent;  // Was rgba(13, 14, 16, 0.95) - blocking topo
         border: 1px solid $rp-steel;
     }
     #page.drawers { gap: 12px; }
@@ -758,7 +759,7 @@ html:not([data-bs-theme="dark"]) {
     }
     #page-content, #region-main-box, #region-main { background-color: transparent; }
     #page-header h1, #page-header .page-header-headings h1 { color: $lt-head; }
-    #page.drawers .main-inner { background-color: #FFFFFF; border: 1px solid $lt-hairline; border-radius: 4px; box-shadow: none; }
+    #page.drawers .main-inner { background-color: rgba(255, 255, 255, 0.90); border: 1px solid $lt-hairline; border-radius: 4px; box-shadow: none; }  // Semi-transparent to show topo
     #page.drawers { gap: 12px; }
     #page.drawers .drawer { margin-right: 0; }
     .card, .modal-content, .dropdown-menu, .popover, .activity-item { box-shadow: none; background-color: #FFFFFF; border-color: $lt-hairline; }
