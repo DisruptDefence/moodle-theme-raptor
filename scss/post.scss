@@ -302,7 +302,7 @@ body.pagelayout-login #page .login-layout-left {
 [data-bs-theme="dark"] .pagelayout-login .login-container {
     background-color: $rp-carbon;
     border: 1px solid $rp-steel;
-    border-radius: 4px;
+    border-radius: 14px;
     padding: 1.5rem;
 }
 [data-bs-theme="dark"] .pagelayout-login .login-form .login-input-wrapper .form-control,
@@ -378,6 +378,38 @@ body.pagelayout-login #page .login-layout-left {
     }
 }
 
+
+// Login in the component format of the Cloud TAK app (svelte-tak, shadcn): 14 px card with a hairline and no shadow,
+// 36 px controls with 8 px corners, 14 px medium text, 3 px focus ring. Colours stay RAPTOR's. Works in light and dark.
+html[data-bs-theme] body.pagelayout-login {
+    .login-container { box-shadow: none; }
+    .loginform h1.h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    .login-form .form-label { font-size: .875rem; font-weight: 500; }
+    .login-form .form-control {
+        height: 36px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        border-radius: 8px;
+        font-size: .875rem;
+        box-shadow: none;
+        transition: border-color .15s, box-shadow .15s;
+        &:focus { border-color: var(--rp-ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rp-ring) 50%, transparent); }
+    }
+    .login-form .toggle-sensitive-wrapper {
+        .form-control { border-radius: 8px 0 0 8px; }
+        .toggle-sensitive-btn { height: 36px; border-radius: 0 8px 8px 0; }
+    }
+    .login-container .btn:not(.btn-link) {
+        height: 36px;
+        padding: 0 16px;
+        border-radius: 8px;
+        font-size: .875rem;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: 0;
+        &:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rp-ring) 50%, transparent); }
+    }
+}
 
 // GOVERN² training content (pages built by local_governtraining).
 // Classification markings hidden per user request 2026-12-06
@@ -815,7 +847,7 @@ html:not([data-bs-theme="dark"]) {
     body.pagelayout-login #page, .pagelayout-login #page { background-color: $lt-paper; }
     .pagelayout-login .login-layout-right { background-color: $lt-paper; }
     .pagelayout-login .login-container {
-        background-color: #FFFFFF; border: 1px solid $lt-hairline; border-radius: 4px; padding: 1.5rem;
+        background-color: #FFFFFF; border: 1px solid $lt-hairline; border-radius: 14px; padding: 1.5rem;
         .text-secondary, .text-muted { color: $lt-muted !important; }
     }
     .pagelayout-login .login-form .login-input-wrapper .form-control,
