@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_raptor';
-$plugin->version   = 2026120614;  // CSS compiles - removed all :has() and :is()
-$plugin->release   = '0.4.7';
+$plugin->version   = 2026120615;  // Restored post.scss from the first commit: compiles with no errors.
+$plugin->release   = '0.4.8';
 $plugin->requires  = 2026100200;     // Moodle 5.3.
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->dependencies = ['theme_boost' => 2026100500];
