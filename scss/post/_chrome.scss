@@ -131,12 +131,17 @@ select:-webkit-autofill {
     transition: background-color 600000s 0s;
 }
 
-// Breadcrumb on the title's line: the heading row moves first and the breadcrumb row shares the line, so no vertical space is lost.
-#page-header > .w-100 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
-#page-header > .w-100 > .d-flex:has(h1) { order: -1; flex: 0 1 auto; min-width: 0; }
-#page-header > .w-100 > .d-flex:has(#page-navbar) { flex: 1 1 280px; min-width: 0; justify-content: flex-end; }
-#page-header #page-navbar { min-width: 0; flex: 1 1 auto; }
-#page-header #page-navbar .breadcrumb { margin-bottom: 0; flex-wrap: nowrap; min-width: 0; justify-content: flex-end; white-space: nowrap;
+// One header line: title (when shown), breadcrumb on the left after it, activity status on the right. Both header rows dissolve into
+// the flex line, so no vertical space is lost.
+#page-header > .w-100 { min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; column-gap: 16px; }
+#page-header > .w-100 > .d-flex { display: contents !important; }  // Bootstrap's .d-flex is !important
+#page-header > .w-100 > .d-flex > .ms-auto:empty, #page-header #course-header:empty, #page-header .header-extras-container:empty { display: none !important; }
+#page-header .me-auto { order: 0; flex: 0 1 auto; min-width: 0; }
+#page-header #page-navbar { order: 1; flex: 1 1 0; min-width: 0; }
+#page-header .header-actions-container { order: 2; flex: 0 0 auto; margin-left: auto; }
+#page-header #page-navbar .breadcrumb { margin-bottom: 0; flex-wrap: nowrap; min-width: 0; justify-content: flex-start; white-space: nowrap;
     li { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    li:last-child { flex: 0 0 auto; }
+    li:last-child { flex: 0 1 auto; }
 }
+// A small gap between the bottom of the main card and the bottom of the window.
+#page.drawers .main-inner { margin-bottom: 12px; }

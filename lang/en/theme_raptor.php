@@ -28,7 +28,7 @@ $string['choosereadme'] = 'RAPTOR theme: Boost with the RAPTOR brand colours, th
 $string['configtitle'] = 'RAPTOR';
 $string['loginpaneltagline'] = 'Know the platform. Run it under pressure.';
 $string['loginpaneltitle'] = 'RAPTOR Academy';
-$string['pluginname'] = 'RAPTOR';
+$string['pluginname'] = 'RAPTOR Domestic';
 $string['privacy:metadata'] = 'The RAPTOR theme does not store any personal data.';
 $string['region-side-pre'] = 'Right';
 

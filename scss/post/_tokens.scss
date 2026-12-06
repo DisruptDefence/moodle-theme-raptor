@@ -38,11 +38,13 @@ body::before {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    opacity: 0.035;
-    filter: grayscale(100%);
+    // The artwork is pale lines: light mode inverts them to grey lines on the light page (guide: topo 7 % light, 8 % dark).
+    opacity: 0.08;
+    filter: grayscale(100%) invert(1);
     z-index: -1;
     pointer-events: none;
 }
+[data-bs-theme="dark"] body::before { opacity: 0.035; filter: grayscale(100%); }
 
 // Shape and motion tokens: the app's corners, shadows (Tailwind v4 scale) and timings.
 :root {

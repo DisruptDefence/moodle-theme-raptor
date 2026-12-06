@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_raptor';
-$plugin->version   = 2026120701;  // Menu gap, card backgrounds, breadcrumb on the title line.
-$plugin->release   = '0.5.1';
+$plugin->version   = 2026120702;  // Display name RAPTOR Domestic; header on one line; topo visible in light.
+$plugin->release   = '0.5.2';
 $plugin->requires  = 2026100200;     // Moodle 5.3.
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->dependencies = ['theme_boost' => 2026100500];
