@@ -418,12 +418,12 @@ body.pagelayout-login #page .login-layout-left {
 #local-classification {
     display: none !important;
 }
-// Also prevent body padding that the plugin adds
-body:has(.lc-top),
+// Also prevent body padding that the plugin adds (use class selector, not :has())
 body.lc-strip {
     padding-top: 0 !important;
 }
-nav.navbar.fixed-top {
+// Keep navbar at top
+body nav.navbar.fixed-top {
     top: 0 !important;
 }
 // Hide empty section 0 (General) in GOVERN² training courses
