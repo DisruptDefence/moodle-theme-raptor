@@ -1,0 +1,118 @@
+// Light mode ("calm and crisp"): sharp like dark, but not stark. Light has no near-black areas except the login brand panel: bands, side menu,
+// table heads, hero and slides are light neutral greys or white with 1 px hairlines. Palette unchanged; shapes come from _components.
+// Everything is scoped to light; the variables ($lt-*) are defined in _tokens at the root.
+html:not([data-bs-theme="dark"]) {
+    body { background-color: $lt-paper; }
+    #page-header h1, #page-header .page-header-headings h1 { color: $lt-head; }
+    #page.drawers .main-inner { border-color: $lt-hairline; }
+    .card, .activity-item { box-shadow: none; }
+    .card, .modal-content, .dropdown-menu, .popover, .popover-region-container, .activity-item { background-color: #FFFFFF; border-color: $lt-hairline; }
+    .form-control, .form-select { background-color: #FFFFFF; border-color: $lt-field; color: $lt-text; }
+    .form-control::placeholder { color: $lt-muted; }
+    .form-control:focus, .form-select:focus { border-color: $tak-blue; }
+    .text-muted, .dimmed_text, .govern-meta, .govern-training figure figcaption, .govern-training figure.placeholder, .govern-training .ui { color: $lt-muted !important; }
+    .govern-training figure.placeholder { border-color: $lt-field; }
+    .bg-light, .bg-white { background-color: #FFFFFF !important; }
+    .bg-body-tertiary, .bg-body-secondary { background-color: $lt-fog !important; }
+    hr { border-color: $lt-hairline; opacity: 1; }
+
+    // Top bar and footer: light grey bands, 1 px hairline, a 2 px steel accent line on the inner edge. Dark text.
+    .navbar.fixed-top {
+        background-color: $lt-band !important; color: $lt-head; box-shadow: inset 0 -2px 0 $lt-edge;
+        --#{$prefix}navbar-color: #{$lt-text};
+        --#{$prefix}navbar-hover-color: #{$lt-head};
+        --#{$prefix}navbar-active-color: #{$lt-head};
+        --#{$prefix}nav-link-color: #{$lt-text};
+        --#{$prefix}nav-link-hover-color: #{$lt-head};
+        --mds-text-default: #{$lt-head};
+        --mds-text-subtle: #{$lt-text};
+        --mds-text-muted: #{$lt-muted};
+        --mds-bg-nav-pill-hover: #{rgba($rp-carbon, .07)};
+        --mds-bg-nav-pill-pressed: #{rgba($rp-carbon, .13)};
+        --mds-bg-nav-pill-selected: #{rgba($rp-carbon, .1)};
+        .navbar-toggler-icon { filter: none; }
+        .primary-navigation .navigation .nav-link, .primary-navigation .mds-nav-pill { color: $lt-text; &:hover, &:focus, &.active, &.mds-nav-pill--selected { color: $lt-head; } }
+        .icon, .popover-region-toggle, .usermenu .dropdown-toggle, .editmode-switch-form label, .btn-open, [data-toggler="drawers"], .navbar-toggler { color: $lt-head; }
+        .usermenu .login a { color: $tak-blue-strong; }
+        .divider { border-color: $lt-hairline-hi; }
+        .editmode-switch-form .form-check-input:not(:checked) { background-color: #FFFFFF; border-color: $lt-field; }
+        .dropdown-menu .icon, .popover-region-container .icon { color: inherit; }
+    }
+    .navbar .dropdown-toggle { color: $lt-head; }
+    #page-footer { background-color: $lt-band !important; border-top: 1px solid $lt-hairline-hi; box-shadow: inset 0 2px 0 $lt-edge; color: $lt-text; a { color: $tak-blue-strong; } }
+    .navbar:not(.fixed-top) { background-color: #FFFFFF !important; }
+
+    // Buttons: Blue (the guide's light Blue) with white text; secondary = white with a steel outline.
+    .btn-primary {
+        --bs-btn-color: #FFFFFF; --bs-btn-bg: #{$tak-blue}; --bs-btn-border-color: #{$tak-blue};
+        --bs-btn-hover-color: #FFFFFF; --bs-btn-hover-bg: #{$tak-blue-strong}; --bs-btn-hover-border-color: #{$tak-blue-strong};
+        --bs-btn-active-color: #FFFFFF; --bs-btn-active-bg: #{$tak-blue-strong}; --bs-btn-active-border-color: #{$tak-blue-strong};
+        --bs-btn-disabled-color: #FFFFFF; --bs-btn-disabled-bg: #{$tak-blue}; --bs-btn-disabled-border-color: #{$tak-blue};
+    }
+    .btn-secondary, .btn-outline-secondary {
+        --bs-btn-color: #{$lt-head}; --bs-btn-bg: #FFFFFF; --bs-btn-border-color: #{$lt-field};
+        --bs-btn-hover-color: #{$lt-head}; --bs-btn-hover-bg: #{$lt-fog}; --bs-btn-hover-border-color: #{$lt-head};
+        --bs-btn-active-color: #{$lt-head}; --bs-btn-active-bg: #{$lt-hairline}; --bs-btn-active-border-color: #{$lt-head};
+    }
+    .btn-outline-primary { --bs-btn-color: #{$lt-link}; --bs-btn-border-color: #{$tak-blue}; --bs-btn-hover-bg: #{$tak-blue}; --bs-btn-hover-border-color: #{$tak-blue}; --bs-btn-hover-color: #FFFFFF; --bs-btn-active-bg: #{$tak-blue-strong}; }
+    .btn-link { color: $lt-link; }
+    .form-check-input:checked { background-color: $tak-blue-strong; border-color: $tak-blue-strong; }
+    .form-check-input { border-color: $lt-field; }
+    .page-item.active .page-link { background-color: $tak-blue-strong; border-color: $tak-blue-strong; color: #FFFFFF; }
+    .dropdown-item.active, .dropdown-item:active { background-color: $lt-fog; color: $lt-head; }
+    .alert-info { color: $lt-text; background-color: #FFFFFF; border-color: $lt-hairline-hi; }
+
+    // Tables: Fog heads with a hairline; no dark fill.
+    .generaltable thead th, .table thead th, table.flexible th.header { background: $lt-fog; color: $lt-text; border-bottom: 1px solid $lt-hairline-hi; }
+    .generaltable, .table { border-color: $lt-hairline; }
+
+    // Side menu (course index, block drawers): Fog with a hairline edge; the open item is white with a Blue left edge.
+    .drawer, .courseindex { border-color: $lt-hairline-hi; }
+    .courseindex .courseindex-item.pageitem, .courseindex-item.pageitem, .list-group-item.active { background-color: #FFFFFF; color: $lt-head; border: 1px solid $lt-hairline-hi; border-left: 3px solid $tak-blue; }
+    .courseindex-item.pageitem *, .courseindex-item.pageitem a { color: $lt-head !important; }
+    .drawer .btn, .drawer-toggler .btn { background-color: #FFFFFF; color: $lt-head; border: 1px solid $lt-hairline-hi; &:hover { background-color: $lt-paper; } }
+
+    // Course landing hero, number tiles, slides and Present mode: light surfaces with a steel border and a Blue signal line. No dark blocks.
+    .rp-hero { color: $lt-head; background: #FFFFFF; border: 1px solid $lt-hairline-hi; border-left: 3px solid var(--rp-sig); .rp-hero-title { color: $lt-head; } }
+    .rp-stage { color: $lt-head; background: transparent; }  // Transparent to show topo through
+    .rp-nav { color: $lt-text; background: #FFFFFF; }
+    .rp-btn { color: $lt-head; &:hover { color: $lt-head; background: $lt-fog; } }
+    .rp-btn-gold, .rp-btn-gold:hover { color: #FFFFFF; background: $tak-blue; border-color: $tak-blue; }
+    .rp-btn-gold:hover { background: $tak-blue-strong; border-color: $tak-blue-strong; }
+    .rp-slide-in { h2, h3, h4, dt { color: $lt-head; } a { color: $lt-link; }
+        thead th { background: $lt-fog; color: $lt-text; border-bottom: 1px solid $lt-hairline-hi; }
+        .callout strong { color: $lt-head; } }
+    .rp-deck .rp-slide-in .callout strong { color: $lt-head !important; }
+    .rp-deck .rp-slide-in .callout { background: $lt-fog !important; }
+    .rp-card { background: #FFFFFF; border-color: $lt-hairline; &:hover { border-color: $tak-blue; } }
+    .rp-card-foot .rp-bar { background: $lt-hairline; }
+    .rp-num { background: $lt-fog; color: $lt-head; border: 1px solid $lt-hairline-hi; border-bottom: 2px solid var(--rp-sig); }
+    .rp-card-done .rp-num { background: $tak-success; color: #FFFFFF; border-color: $tak-success; }
+    .rp-hero, .rp-card { box-shadow: none; }
+    .govern-training aside.callout { background: $lt-fog; }
+    .govern-marking { background: #FFFFFF; border-color: $lt-field; }
+    .alert-success { color: #1F5E26; } .alert-danger { color: #A3254F; }
+
+    input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active, textarea:-webkit-autofill, select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important; box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+        -webkit-text-fill-color: #{$lt-text} !important; caret-color: #{$lt-text};
+    }
+}
+html:not([data-bs-theme="dark"]) {
+    .secondary-navigation, .secondarynav-tabbar { --mds-bg-nav-pill-selected: #{$lt-fog}; --mds-bg-nav-pill-hover: #{rgba($rp-carbon, .06)}; --mds-bg-nav-pill-pressed: #{rgba($rp-carbon, .12)}; }
+}
+
+// Light top bar: the selected/hover nav pills ("Dashboard") get explicit colours, not only Moodle's --mds-* variables,
+// so they stay readable whatever the browser does with those variables.
+[data-bs-theme="light"] .navbar.fixed-top {
+    --mds-bg-nav-pill-hover: #DEE0E3;
+    --mds-bg-nav-pill-pressed: #D4D6DA;
+    --mds-bg-nav-pill-selected: #E9EAEC;
+    .primary-navigation .mds-nav-pill,
+    .primary-navigation .navigation .nav-link { background-color: transparent; color: #1B1D21; }
+    .primary-navigation .mds-nav-pill:hover,
+    .primary-navigation .navigation .nav-link:hover { background-color: #DEE0E3 !important; color: #0D0E10 !important; }
+    .primary-navigation .mds-nav-pill--selected,
+    .primary-navigation .navigation .nav-link.active { background-color: #E9EAEC !important; color: #0D0E10 !important; }
+    .primary-navigation .mds-nav-pill__indicator { background-color: #286FE1; }
+}

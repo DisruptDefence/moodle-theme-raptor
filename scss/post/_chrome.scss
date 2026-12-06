@@ -1,0 +1,129 @@
+// Chrome: top bar, footer, drawers and course index, page frame. Colours as before; corners and spacing in the app format.
+
+body { font-family: $font-family-sans-serif; }
+
+// Page title: sentence case, medium-heavy (the app uppercases only tiny eyebrow labels).
+#page-header .page-header-headings h1,
+body:not(.pagelayout-login) #page-header h1 { text-transform: none; letter-spacing: 0; font-weight: 700; }
+
+// Top bar: Navy in light, Carbon in dark, with a 1 px steel edge.
+.navbar.fixed-top {
+    background-color: var(--rp-band) !important;
+    border-bottom: 1px solid var(--rp-band-border);
+    color: $tak-snow;
+    --#{$prefix}navbar-color: #{$tak-snow};
+    --#{$prefix}navbar-hover-color: #{$white};
+    --#{$prefix}navbar-active-color: #{$white};
+    --#{$prefix}nav-link-color: #{$tak-snow};
+    --#{$prefix}nav-link-hover-color: #{$white};
+
+    .navbar-brand .logo {
+        max-height: 40px;
+        width: auto;
+    }
+    .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
+    // Moodle 5.3's design-system components read --mds-* variables; light values for the Navy bar.
+    --mds-text-default: #{$tak-snow};
+    --mds-text-subtle: #{rgba($tak-snow, .85)};
+    --mds-text-muted: #{rgba($tak-snow, .7)};
+    --mds-bg-nav-pill-hover: #{rgba($white, .1)};
+    --mds-bg-nav-pill-pressed: #{rgba($white, .2)};
+    --mds-bg-nav-pill-selected: #{rgba($white, .16)};
+    --mds-focus-default: #{$tak-blue-ring};
+
+    .primary-navigation .navigation .nav-link,
+    .primary-navigation .mds-nav-pill {
+        color: rgba($tak-snow, .85);
+        border-radius: var(--rp-r-btn);
+        &:hover,
+        &:focus {
+            color: $white;
+        }
+        &.active,
+        &.mds-nav-pill--selected {
+            color: $white;
+        }
+    }
+    .icon,
+    .popover-region-toggle,
+    .usermenu .dropdown-toggle,
+    .usermenu .login a,
+    .editmode-switch-form label,
+    .btn-open {
+        color: $tak-snow;
+    }
+    .usermenu .login a {
+        color: $white;
+        text-decoration: underline;
+    }
+    .divider {
+        border-color: rgba($white, .25);
+    }
+    .editmode-switch-form .form-check-input:not(:checked) {
+        background-color: rgba($white, .15);
+        border-color: rgba($white, .5);
+    }
+    .editmode-switch-form .form-check-input:checked {
+        background-color: $tak-blue-strong;
+        border-color: $tak-blue-strong;
+    }
+    // Dropdowns opened from the bar follow the page colours (card surface).
+    .dropdown-menu,
+    .popover-region-container {
+        color: var(--bs-body-color);
+        --mds-text-default: var(--bs-body-color);
+        --mds-text-subtle: var(--bs-secondary-color);
+        --mds-text-muted: var(--bs-secondary-color);
+        .icon {
+            color: inherit;
+        }
+    }
+}
+.navbar .dropdown-toggle { color: $tak-snow; }
+
+.text-muted,
+.dimmed_text {
+    color: $tak-slate !important;
+}
+
+// Footer: Navy band in light, Carbon in dark, with a steel edge.
+#page-footer {
+    background-color: var(--rp-band) !important;
+    border-top: 1px solid var(--rp-band-border);
+    color: $tak-snow;
+    a { color: $white; }
+}
+
+// Page frame. The wrappers stay transparent so the topo texture shows around and between the panels; cards may be opaque.
+#page, #page.drawers, #page-content, #region-main-box, #region-main { background-color: transparent; }
+body { background-color: var(--bs-body-bg); }
+#page.drawers .main-inner { border-radius: var(--rp-r-card); background-color: transparent; border: 1px solid var(--bs-border-color); box-shadow: none; }
+#page.drawers { gap: 12px; }
+#page.drawers .drawer { margin-right: 0; }
+.drawer, .drawer-primary, .drawer-right, .courseindex { background-color: transparent !important; border: 1px solid var(--bs-border-color); box-shadow: none; border-radius: var(--rp-r-card); }
+.courseindex .courseindex-item { border-radius: var(--rp-r-item); }
+.courseindex .courseindex-item.pageitem, .courseindex-item.pageitem { background-color: var(--rp-card); border: 1px solid var(--bs-border-color); }
+.drawer .btn, .drawer-toggler .btn { background-color: var(--rp-card); }
+.userpicture, .avatar, .rounded-circle { border-radius: 50%; }
+
+// Full-width layouts (dashboard, admin, course lists): fill wide screens up to 1600px, centred, with the usual side padding.
+@include media-breakpoint-up(md) {
+    body:not(.pagelayout-standard):not(.limitedwidth) #page.drawers .main-inner { max-width: 1600px; margin-left: auto; margin-right: auto; }
+}
+
+// Browser autofill paints its own (olive/yellow) background over fields, worst in dark mode: keep the field colour.
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #f8fafc) inset !important;
+    box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #f8fafc) inset !important;
+    -webkit-text-fill-color: var(--bs-body-color, #0f172b) !important;
+    caret-color: var(--bs-body-color, #0f172b);
+    transition: background-color 600000s 0s;
+}

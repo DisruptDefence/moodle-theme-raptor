@@ -1,0 +1,51 @@
+// Dark mode: "black not blue": Black page, Carbon cards, bright Blue only for buttons, links, focus. Palette unchanged; shapes come from _components.
+[data-bs-theme="dark"] .card, [data-bs-theme="dark"] .modal-content, [data-bs-theme="dark"] .dropdown-menu,
+[data-bs-theme="dark"] .popover, [data-bs-theme="dark"] .popover-region-container { background-color: $rp-carbon; }
+[data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { border-color: $rp-field; background-color: $rp-gunmetal; color: $rp-frost; }
+[data-bs-theme="dark"] .form-control::placeholder { color: $rp-ash; }
+[data-bs-theme="dark"] .generaltable thead th, [data-bs-theme="dark"] .table thead th, [data-bs-theme="dark"] table.flexible th.header { background: $rp-graphite; } // steel label on Graphite: 4.5:1+
+[data-bs-theme="dark"] {
+    .btn-primary {
+        --bs-btn-color: #{$rp-black};
+        --bs-btn-bg: #{$tak-blue-bright};
+        --bs-btn-border-color: #{$tak-blue-bright};
+        --bs-btn-hover-color: #{$rp-black};
+        --bs-btn-hover-bg: #{$tak-blue-ring};
+        --bs-btn-hover-border-color: #{$tak-blue-ring};
+        --bs-btn-active-color: #{$rp-black};
+        --bs-btn-active-bg: #{$tak-blue-ring};
+        --bs-btn-disabled-color: #{$rp-black};
+        --bs-btn-disabled-bg: #{$tak-blue-bright};
+        background-color: $tak-blue-bright;
+        border-color: $tak-blue-bright;
+        color: $rp-black;
+    }
+    .btn-secondary, .btn-outline-secondary { --bs-btn-color: #{$rp-frost}; --bs-btn-border-color: #{$rp-field}; --bs-btn-hover-bg: #{$rp-graphite}; --bs-btn-hover-color: #{$rp-frost}; --bs-btn-hover-border-color: #{$rp-field}; --bs-btn-bg: transparent; }
+    .text-muted,
+    .login-layout .text-secondary { color: $rp-ash !important; }
+    .alert-success { color: #67BB6B; background-color: #152A16; border-color: #308438; }
+    .alert-warning { color: #F4BF3F; background-color: #362607; border-color: #F4BF3F; }
+    .alert-danger  { color: #F57597; background-color: #38191E; border-color: #F57597; }
+    .alert-info    { color: $rp-frost; background-color: $rp-graphite; border-color: $rp-steel; }
+    .bg-light, .bg-white { background-color: $rp-carbon !important; }
+    .bg-body-tertiary, .bg-body-secondary { background-color: $rp-graphite !important; }
+    .list-group-item.active, .courseindex .courseindex-item.pageitem, .courseindex-item.pageitem { background-color: $rp-graphite; color: $rp-frost; border-color: $rp-steel-hi; }
+    .navbar.fixed-top [data-toggler="drawers"], .navbar.fixed-top [data-toggler="drawers"] .icon, .navbar.fixed-top .navbar-toggler { color: $rp-frost; }
+    .navbar.fixed-top .navbar-toggler-icon { filter: none; }
+    .dropdown-item.active, .dropdown-item:active { background-color: $rp-graphite; color: $rp-frost; }
+    .activity-item { background-color: $rp-carbon; border-color: $rp-steel; }
+    .form-check-input:checked { background-color: $tak-blue-strong; border-color: $tak-blue-strong; }
+    .navbar:not(.fixed-top) { background-color: $rp-carbon !important; }
+    // No blue tint, pure black page; the wrappers stay transparent so the grey topo shows (see _chrome).
+    body { background-color: $rp-black; }
+    .block-region { background-color: transparent; }
+    // Drawers: transparent with a neutral hairline.
+    .drawer, .drawer-primary, .drawer-right, .courseindex {
+        border: 1px solid $rp-steel;
+    }
+    .drawer, #page.drawers .main-inner { border-color: $rp-steel; }
+    #page.drawers .drawer { margin-left: -6px; }  // Move left drawer 6px to the left
+    .govern-training aside.callout-warning, .govern-training aside.callout-caution { background: #362607; border-color: #F4BF3F; }
+    .govern-training aside.callout-security { background: #38191E; border-color: #F57597; }
+    .govern-training aside.callout-tip { background: #152A16; border-color: #67BB6B; }
+}

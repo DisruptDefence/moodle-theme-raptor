@@ -1,0 +1,251 @@
+// Tokens: SCSS variables (all at the ROOT of the compiled output), fonts, CSS variables, shape and motion tokens of the Cloud TAK app format.
+// Colours are RAPTOR's (pre.scss + below); shapes, sizes and shadows follow the app (raptor-brand/docs/app-reference.md).
+
+// Light palette ("calm and crisp"). Defined here, at the root, because _light.scss and others use them: a variable defined
+// inside a nested block and used outside makes scssphp fail and the whole page loses its CSS.
+$lt-paper:     #F6F6F7;   // page
+$lt-band:      #E4E6E9;   // top bar, footer
+$lt-fog:       #E9EAEC;   // side menu, muted fills, table heads, hover
+$lt-hairline:  #D4D6DA;   // borders on White and Paper
+$lt-hairline-hi: #C7CACF; // band edges, stronger separators
+$lt-edge:      #3A3E45;   // 2 px accent line on one edge of a band (Steel high)
+$lt-field:     #767A82;   // field outline (4.3:1 on White)
+$lt-text:      #1B1D21;   // body text
+$lt-head:      #0D0E10;   // headings
+$lt-muted:     #5B5F66;   // helper text
+$lt-link:      #2064D4;   // link text (4.5:1 and more on Paper and Fog)
+
+@font-face {
+    font-family: "Inter";
+    src: url([[font:theme_raptor|Inter-VariableFont.ttf]]) format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+// The design system has its own font variable; point it at Inter too.
+:root {
+    --mds-font-family-base: #{inspect($font-family-sans-serif)};
+}
+
+// Topo texture background on ALL pages (light and dark): grey, faded, behind the content. The page wrappers stay transparent
+// so the lines show around and between the cards (check_format.mjs measures it).
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url([[pix:theme_raptor|topo]]);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.035;
+    filter: grayscale(100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+// Shape and motion tokens: the app's corners, shadows (Tailwind v4 scale) and timings.
+:root {
+    --rp-r-btn: 8px;
+    --rp-r-item: 6px;
+    --rp-r-dialog: 10px;
+    --rp-r-card: 14px;
+    --rp-r-toast: 16px;
+    --rp-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, .05);
+    --rp-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1);
+    --rp-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1);
+    --rp-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+    --rp-ease: .15s ease;
+    --rp-overlay: .2s ease;
+    --rp-tab-list: var(--rp-muted);
+    --rp-tab-active: #FFFFFF;
+    --gt-ok: #2C8034;
+    --gt-bad: #CB2C66;
+}
+[data-bs-theme="dark"] {
+    --rp-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, .4);
+    --rp-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, .5), 0 1px 2px -1px rgba(0, 0, 0, .5);
+    --rp-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .5), 0 2px 4px -2px rgba(0, 0, 0, .5);
+    --rp-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .6), 0 4px 6px -4px rgba(0, 0, 0, .6);
+    --rp-tab-active: #{$rp-gunmetal};
+    --gt-ok: #67BB6B;
+    --gt-bad: #F57597;
+}
+
+// Brand tokens as CSS variables; light values are the guide's fixed palette, dark values override below.
+:root {
+    --rp-band: #{$tak-navy};
+    --rp-band-fg: #{$tak-snow};
+    --rp-band-border: #{$tak-band-edge};
+    --rp-steel: #{$tak-border};
+    --rp-steel-strong: #6E7074;
+    --rp-accent: #036FD6;
+    --rp-ring: #{$tak-ring};
+    --rp-card: #FFFFFF;
+    --rp-muted: #{$tak-mist};
+    // Slides, hero, present mode: Navy surfaces in light, Carbon / Black in dark (values below).
+    --rp-raise: #{$tak-slate-800};
+    --rp-ash: #90A1B9;
+    --rp-slide-text: #e2e8f0;
+    --rp-slide-line: #62748E;
+    --rp-slide-steel: #{$tak-steel};
+    --rp-wash: rgba(248, 250, 252, .05);
+    --rp-wash-faint: rgba(248, 250, 252, .04);
+    --rp-sig: #{$tak-platform-blue};
+    --rp-present-bg: #{$tak-ink};
+    --rp-login-left: #{$tak-ink};
+    --rp-btn-ink: #{$tak-ink};
+}
+[data-bs-theme="dark"] {
+    --rp-band: #{$rp-carbon};
+    --rp-band-fg: #{$rp-frost};
+    --rp-band-border: #{$rp-steel-hi};
+    --rp-steel: #{$rp-steel};
+    --rp-steel-strong: #7D7F81;
+    --rp-accent: #{$rp-sig};
+    --rp-ring: #{$tak-blue-ring};
+    --rp-card: #{$rp-carbon};
+    --rp-muted: #{$rp-graphite};
+    --rp-raise: #{$rp-graphite};
+    --rp-ash: #{$rp-ash};
+    --rp-slide-text: #E4E4E7;
+    --rp-slide-line: #{$rp-field};
+    --rp-slide-steel: #{$rp-steel-hi};
+    --rp-wash: rgba(244, 244, 245, .05);
+    --rp-wash-faint: rgba(244, 244, 245, .04);
+    --rp-sig: #{$rp-sig};
+    --rp-present-bg: #{$rp-black};
+    --rp-login-left: #{$rp-black};
+    --rp-btn-ink: #{$rp-black};
+
+    --bs-body-bg: #{$rp-black};
+    --bs-body-bg-rgb: 6, 6, 7;
+    --bs-body-color: #{$rp-frost};
+    --bs-body-color-rgb: 244, 244, 245;
+    --bs-emphasis-color: #{$rp-frost};
+    --bs-emphasis-color-rgb: 244, 244, 245;
+    --bs-secondary-color: #{$rp-ash};
+    --bs-secondary-color-rgb: 163, 166, 173;
+    --bs-tertiary-color: #{$rp-ash};
+    --bs-tertiary-color-rgb: 163, 166, 173;
+    --bs-secondary-bg: #{$rp-graphite};
+    --bs-secondary-bg-rgb: 20, 21, 24;
+    --bs-tertiary-bg: #{$rp-carbon};
+    --bs-tertiary-bg-rgb: 13, 14, 16;
+    --bs-border-color: #{$rp-steel};
+    --bs-border-color-translucent: #{$rp-steel};
+    --bs-link-color: #{$tak-blue-bright};
+    --bs-link-color-rgb: 59, 130, 246;
+    --bs-link-hover-color: #{$tak-blue-ring};
+    --bs-link-hover-color-rgb: 142, 197, 255;
+    --bs-heading-color: #{$rp-frost};
+    --bs-code-color: #{$rp-frost};
+    --bs-card-bg: #{$rp-carbon};
+    --bs-card-cap-bg: #{$rp-graphite};
+    --bs-dropdown-bg: #{$rp-carbon};
+    --bs-dropdown-link-hover-bg: #{$rp-graphite};
+    --bs-dropdown-border-color: #{$rp-steel};
+    --bs-modal-bg: #{$rp-carbon};
+    --bs-modal-border-color: #{$rp-steel};
+    --bs-popover-bg: #{$rp-carbon};
+    --bs-list-group-bg: #{$rp-carbon};
+    --bs-list-group-border-color: #{$rp-steel};
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(244, 244, 245, .04);
+    --bs-form-control-bg: #{$rp-gunmetal};
+    --bs-white: #{$rp-carbon};
+    --bs-gray-100: #{$rp-carbon};
+    --bs-gray-200: #{$rp-graphite};
+    --bs-gray-300: #{$rp-steel};
+    --bs-focus-ring-color: rgba(142, 197, 255, .5);
+    --mds-focus-default: #{$tak-blue-ring};
+    // Active rows: Boost paints them with $primary (Navy); in dark they are Graphite, or Blue strong where a fill is a control.
+    --bs-dropdown-link-active-bg: #{$rp-graphite};
+    --bs-dropdown-link-active-color: #{$rp-frost};
+    --bs-list-group-active-bg: #{$rp-graphite};
+    --bs-list-group-active-color: #{$rp-frost};
+    --bs-list-group-active-border-color: #{$rp-steel-hi};
+    --bs-nav-pills-link-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-border-color: #{$tak-blue-strong};
+    --bs-pagination-bg: #{$rp-carbon};
+    --bs-pagination-border-color: #{$rp-steel};
+    --bs-pagination-hover-bg: #{$rp-graphite};
+    --bs-pagination-disabled-bg: #{$rp-carbon};
+    color-scheme: dark;
+}
+
+// Light theme variables (Boost's CSS variables repointed to the light neutral palette).
+html:not([data-bs-theme="dark"]) {
+    --rp-steel: #{$lt-hairline};
+    --rp-steel-strong: #{$lt-field};
+    --rp-accent: #{$tak-blue};
+    --rp-card: #FFFFFF;
+    --rp-muted: #{$lt-fog};
+    // Bands, hero, slides: light surfaces. Present mode: Paper.
+    --rp-band: #{$lt-band};
+    --rp-band-fg: #{$lt-head};
+    --rp-band-border: #{$lt-hairline-hi};
+    --rp-raise: #{$lt-fog};
+    --rp-ash: #{$lt-muted};
+    --rp-slide-text: #{$lt-text};
+    --rp-slide-line: #{$lt-field};
+    --rp-slide-steel: #{$lt-hairline};
+    --rp-wash: rgba(13, 14, 16, .04);
+    --rp-wash-faint: rgba(13, 14, 16, .03);
+    --rp-sig: #{$tak-blue};
+    --rp-present-bg: #{$lt-paper};
+    --rp-login-left: #{$rp-black};
+    --rp-btn-ink: #FFFFFF;
+
+    --bs-body-bg: #{$lt-paper};
+    --bs-body-bg-rgb: 246, 246, 247;
+    --bs-body-color: #{$lt-text};
+    --bs-body-color-rgb: 27, 29, 33;
+    --bs-emphasis-color: #{$lt-head};
+    --bs-emphasis-color-rgb: 13, 14, 16;
+    --bs-secondary-color: #{$lt-muted};
+    --bs-secondary-color-rgb: 91, 95, 102;
+    --bs-tertiary-color: #{$lt-muted};
+    --bs-tertiary-color-rgb: 91, 95, 102;
+    --bs-secondary-bg: #{$lt-fog};
+    --bs-secondary-bg-rgb: 233, 234, 236;
+    --bs-tertiary-bg: #{$lt-paper};
+    --bs-tertiary-bg-rgb: 246, 246, 247;
+    --bs-border-color: #{$lt-hairline};
+    --bs-border-color-translucent: #{$lt-hairline};
+    --bs-link-color: #{$lt-link};
+    --bs-link-color-rgb: 32, 100, 212;
+    --bs-link-hover-color: #{$tak-blue-strong};
+    --bs-link-hover-color-rgb: 17, 91, 204;
+    --bs-heading-color: #{$lt-head};
+    --bs-card-bg: #FFFFFF;
+    --bs-card-cap-bg: #{$lt-fog};
+    --bs-dropdown-bg: #FFFFFF;
+    --bs-dropdown-border-color: #{$lt-hairline};
+    --bs-dropdown-link-hover-bg: #{$lt-fog};
+    --bs-modal-bg: #FFFFFF;
+    --bs-modal-border-color: #{$lt-hairline};
+    --bs-popover-bg: #FFFFFF;
+    --bs-list-group-bg: #FFFFFF;
+    --bs-list-group-border-color: #{$lt-hairline};
+    --bs-form-control-bg: #FFFFFF;
+    --bs-table-striped-bg: rgba(13, 14, 16, .03);
+    --bs-white: #FFFFFF;
+    --bs-gray-100: #{$lt-paper};
+    --bs-gray-200: #{$lt-fog};
+    --bs-gray-300: #{$lt-hairline};
+    --bs-dropdown-link-active-bg: #{$lt-fog};
+    --bs-dropdown-link-active-color: #{$lt-head};
+    --bs-list-group-active-bg: #FFFFFF;
+    --bs-list-group-active-color: #{$lt-head};
+    --bs-list-group-active-border-color: #{$lt-hairline-hi};
+    --bs-nav-pills-link-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-border-color: #{$tak-blue-strong};
+    --bs-pagination-bg: #FFFFFF;
+    --bs-pagination-border-color: #{$lt-hairline};
+    --bs-pagination-hover-bg: #{$lt-fog};
+    --bs-focus-ring-color: rgba(40, 111, 225, .45);
+    --mds-focus-default: #{$tak-blue};
+}

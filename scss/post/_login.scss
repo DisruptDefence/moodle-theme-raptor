@@ -1,0 +1,139 @@
+// Login page.
+// Boost adds a stock photo (and its "AI-generated image" credit) to the left panel from its own
+// callback; the selector below matches Boost's so this wins. Left panel: Ink with the guide's topo
+// texture at low opacity (no text sits on a bright line: opacity .10, and the logo sits on Ink directly).
+body.pagelayout-login #page .login-layout-left {
+    background-color: var(--rp-login-left);
+    background-image: none !important;
+    position: relative;
+    isolation: isolate;
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url([[pix:theme_raptor|topo]]) center / cover no-repeat;
+        opacity: .22;
+        // Fade the lines out to nothing before every edge (top, bottom, left and the divider on the right): strongest around the logo and title.
+        -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 45%, #000 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.15) 80%, transparent 100%);
+        mask-image: radial-gradient(ellipse 46% 48% at 50% 45%, #000 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.15) 80%, transparent 100%);
+    }
+    &::after {
+        display: none !important;
+    }
+}
+// Right panel: Ink page in dark (Boost paints it flat grey), Paper in light; the card is a 14 px hairline panel, no shadow.
+[data-bs-theme="dark"] body.pagelayout-login #page,
+[data-bs-theme="dark"] .pagelayout-login #page { background-color: $rp-black; }
+[data-bs-theme="dark"] .pagelayout-login .login-layout-right { background-color: $rp-black; }
+[data-bs-theme="dark"] .pagelayout-login .login-container {
+    background-color: $rp-carbon;
+    border: 1px solid $rp-steel;
+    padding: 1.5rem;
+}
+[data-bs-theme="dark"] .pagelayout-login .login-form .login-input-wrapper .form-control,
+[data-bs-theme="dark"] .pagelayout-login .login-form .login-input-wrapper .form-control:hover,
+[data-bs-theme="dark"] .pagelayout-login .login-form .login-input-wrapper .form-control:focus { background-color: $rp-gunmetal; }
+html:not([data-bs-theme="dark"]) {
+    body.pagelayout-login #page, .pagelayout-login #page { background-color: $lt-paper; }
+    .pagelayout-login .login-layout-right { background-color: $lt-paper; }
+    .pagelayout-login .login-container {
+        background-color: #FFFFFF; border: 1px solid $lt-hairline; padding: 1.5rem;
+        .text-secondary, .text-muted { color: $lt-muted !important; }
+    }
+    .pagelayout-login .login-form .login-input-wrapper .form-control,
+    .pagelayout-login .login-form .login-input-wrapper .form-control:hover,
+    .pagelayout-login .login-form .login-input-wrapper .form-control:focus { background-color: #FFFFFF; }
+}
+.pagelayout-login {
+    .login-layout-left {
+        flex-direction: column;
+        justify-content: space-between;
+        color: $tak-snow;
+    }
+    // Logo above the form on phones and small tablets, where Boost hides the left panel.
+    // The round badge needs no frame; clear space = 1/8 of its width.
+    #logoimage {
+        width: 192px;
+        height: 192px;
+        max-height: none;
+        margin: 24px auto;
+        display: block;
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+    }
+    .raptor-login-panel {
+        margin: auto 0;
+        color: $tak-snow;
+        background: transparent;
+        h1 {
+            color: $white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+    }
+    .raptor-login-logo {
+        width: 224px;
+        height: 224px;
+        max-width: none;
+        padding: 0;
+        margin: 28px auto 1.5rem !important;
+        display: block;
+    }
+    .raptor-login-tagline {
+        color: $rp-ash;
+        max-width: 380px;
+    }
+    .raptor-login-wordmarks {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        width: 100%;
+        padding-top: 2rem;
+        opacity: .55;
+        span {
+            display: block;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+    }
+    .raptor-wordmark-army {
+        max-width: 520px;
+        height: 74px;
+        background-image: url([[pix:theme_raptor|footer-l]]);
+    }
+    // The tagline image ("Strong. Proud. Ready.") sits under the login card on the right (below), not in the left panel.
+    .raptor-wordmark-motto { display: none; }
+    .login-container .btn-primary {
+        width: 100%;
+    }
+}
+
+// Login in the component format of the Cloud TAK app: 14 px card with a hairline and no shadow; controls and buttons come from
+// _components (36 px, 8 px corners, 3 px focus ring). Only what is specific to the login form stays here.
+html[data-bs-theme] body.pagelayout-login {
+    .login-container { box-shadow: none; border-radius: var(--rp-r-card); }
+    .loginform h1.h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    .login-form .form-label { font-size: .875rem; font-weight: 500; }
+    .login-form .toggle-sensitive-wrapper {
+        .form-control { border-radius: 8px 0 0 8px; }
+        .toggle-sensitive-btn { height: 36px; border-radius: 0 8px 8px 0; }
+    }
+}
+
+// Login page light/dark switch (top right).
+.rp-login-mode {
+    position: fixed; top: 10px; right: 12px; z-index: 2100;
+    width: 34px; height: 34px; display: grid; place-items: center; padding: 0; cursor: pointer;
+    border-radius: var(--rp-r-btn); border: 1px solid var(--rp-steel, #6e7074);
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #0f172b);
+    svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover { border-color: currentColor; }
+    &:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+}

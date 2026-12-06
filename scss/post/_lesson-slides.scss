@@ -1,0 +1,152 @@
+// ── Lesson slides (javascript/raptor.js) ─────────────────────────────────────────────────────────────────
+// Slides and hero: Navy in light, Carbon on Black in dark, 1 px steel edge; accents are near-white text and a Domestic platform line.
+body.path-mod-page.rp-slides { .rp-source, .activity-header, .modified, .stickyfooter, #sticky-footer, .activity-navigation { display: none !important; } }
+body.path-mod-page.rp-slides #page-header h1 { font-size: 1.15rem; }
+.rp-deck { display: flex; flex-direction: column; justify-content: center; gap: .5rem; outline: none; max-width: none; animation: rp-fade .18s ease; scroll-margin-top: 70px;
+    > .govern-marking { margin: 0; } }
+.rp-stage { position: relative; overflow: hidden; border-radius: var(--rp-r-card); flex: 1 1 auto; min-height: 260px; max-height: 820px; color: $tak-snow;
+    background: transparent; border: 1px solid var(--rp-band-border); }  // Transparent to show topo through
+.rp-slide { position: absolute; inset: 0; display: flex; opacity: 0; transform: translateX(3%); pointer-events: none;
+    transition: opacity var(--rp-overlay), transform var(--rp-overlay);
+    &::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--rp-sig); }
+    &.rp-before { transform: translateX(-3%); }
+    &.rp-on { opacity: 1; transform: none; pointer-events: auto; } }
+.rp-slide-in { flex: 1; overflow: auto; padding: 2.4rem 4rem; display: flex; flex-direction: column; font-size: clamp(1rem, 1.35vw, 1.3rem);
+    > * { flex: 0 0 auto; }
+    > .rp-kicker { margin-top: auto; text-transform: uppercase; letter-spacing: .14em; font-size: .72em; font-weight: 600; color: var(--rp-ash); }
+    > :last-child { margin-bottom: auto; }
+    h2, h3, h4 { color: $tak-snow; font-size: 2.1em; font-weight: 750; letter-spacing: -.01em; margin-bottom: .8em; }
+    p, li, dd, td, th { color: var(--rp-slide-text); line-height: 1.55; }
+    section > p, section > ul, section > ol { max-width: 62ch; }
+    ul { list-style: none; padding-left: 0; }
+    ul > li { position: relative; padding: .55em .9em .55em 2.2em; margin-bottom: .5em; background: var(--rp-wash); border-radius: var(--rp-r-item); }
+    ul > li::before { content: ""; position: absolute; left: .9em; top: 1.15em; width: .5em; height: .5em; border-radius: 2px; background: var(--rp-sig); }
+    dl { display: grid; gap: .7em; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); font-size: .86em; }
+    dt { color: $tak-snow; font-size: 1.1em; margin-bottom: .25em; font-weight: 600; }
+    dd { margin: 0; }
+    dl > dt { grid-column: auto; }
+    .rp-pair { padding: .85em 1em; background: var(--rp-wash); border: 1px solid var(--rp-slide-steel); border-radius: var(--rp-r-btn); }
+    table { --bs-table-bg: transparent; --bs-table-color: var(--rp-slide-text); border-color: var(--rp-slide-steel); font-size: .88em; }
+    thead th { color: var(--rp-ash); background: var(--rp-present-bg); border-bottom: 1px solid var(--rp-slide-steel); }
+    tbody tr:nth-child(odd) td { background: var(--rp-wash-faint); }
+    .callout { background: var(--rp-raise); border: 0; border-left: 3px solid var(--rp-sig); border-radius: 0 var(--rp-r-btn) var(--rp-r-btn) 0; padding: .9em 1.1em; max-width: 68ch; strong { color: $tak-snow; } p { margin: .25em 0 0; } }
+    img { max-height: 42vh; width: auto; max-width: 100%; border-radius: var(--rp-r-btn); align-self: center; }
+    a { color: #8EC5FF; }
+    .rp-note { font-size: .72em; color: var(--rp-ash); margin-top: 1em; } }
+.rp-lead .rp-slide-in { h2, h3, h4 { font-size: 2.6em; max-width: 20ch; } section > p { font-size: 1.15em; } }
+.rp-nav { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; background: var(--rp-band); color: $tak-snow; border: 1px solid var(--rp-band-border); border-radius: var(--rp-r-card); padding: .6rem .75rem; }
+.rp-dots { display: flex; gap: .4rem; button { width: .65rem; height: .35rem; border-radius: 999px; border: 0; padding: 0; background: var(--rp-slide-line); transition: width var(--rp-ease); &.rp-on { width: 1.8rem; background: var(--rp-sig); } } }
+.rp-count { color: var(--rp-ash); font-size: .85rem; }
+.rp-nav .rp-btn-gold {
+    min-width: 10rem;  // Fixed width so button position doesn't shift when text changes
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+.rp-tools { margin-left: auto; display: flex; gap: .5rem; }
+.rp-progress { height: 8px; }
+body.rp-present { overflow: hidden;
+    .rp-deck { position: fixed; height: auto; justify-content: flex-start; inset: 0; z-index: 2000; padding: .75rem; background: transparent; }  // Transparent to show topo
+    .rp-stage { flex: 1; height: auto; min-height: 0; max-height: none; }
+    .rp-slide-in { font-size: clamp(1.05rem, 1.55vw, 1.65rem); padding: 3rem 6vw; } }
+@media (max-width: 700px) { .rp-slide-in { padding: 1.4rem 1.2rem; } .rp-hero { padding: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .rp-slide, .rp-card, .rp-bar > span { transition: none; } }
+.rp-deck .rp-slide-in .callout { background: var(--rp-raise) !important; border: 0 !important; border-left: 3px solid var(--rp-sig) !important; color: var(--rp-slide-text) !important;
+    p { color: var(--rp-slide-text) !important; } strong { color: $tak-snow !important; } }
+.rp-landing a.rp-btn, .rp-landing .rp-card li a:not(:hover) { text-decoration: none !important; }
+// ── Lesson pages as slides: no flash of the raw text, no jump (owner 2026-12-05) ──────────────────────
+// Until the script has built the deck (body.rp-ready), the raw lesson text, the repeated page title and the course tabs are not rendered
+// (display: none, so the layout is already the final one); a CSS failsafe shows them after 2.5 s if the script never runs.
+// In slides mode the big title and the tabs stay out of the flow (the slide carries the title; a compact breadcrumb remains) and the
+// deck has a fixed height: top bar, breadcrumb, then stage + navigation centred in the rest of the window. No scrollIntoView needed.
+@keyframes rp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rp-failsafe { to { display: block; } }
+$rp-slides-scope: 'body.path-mod-page.rp-slides, body.path-mod-page:not(.editing):not(.rp-ready):has(#region-main .govern-training)';
+:is(#{$rp-slides-scope}) {
+    #page-header .page-context-header, #page-header .page-header-headings, .secondary-navigation, .activity-header, .modified { display: none !important; }
+    #page-header { margin-bottom: 0; }
+    #page.drawers .main-inner { margin-top: 8px; padding-top: 4px; padding-bottom: 12px; }
+    #region-main { padding-top: 0; }
+    .rp-deck { height: calc(100vh - 135px); min-height: 360px; }
+}
+body.path-mod-page:not(.editing):not(.rp-ready):has(#region-main .govern-training) #region-main .govern-training:not(.rp-deck) {
+    display: none; animation: rp-failsafe 0s 2.5s forwards;
+}
+body.rp-present .rp-deck { height: auto; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .rp-deck { animation: none; } }
+// Phones: the navigation always takes two rows (buttons, then tools) so its height never changes when the next lesson's name arrives;
+// more chrome above the deck (classification pill row, breadcrumb on two lines).
+@media (max-width: 700px) {
+    .rp-nav .rp-tools { width: 100%; margin-left: 0; justify-content: flex-end; }
+    .rp-nav .rp-btn-gold { flex: 1 1 0; min-width: 0; }
+    :is(#{$rp-slides-scope}) .rp-deck { height: calc(100vh - 205px); min-height: 420px; }
+    body.rp-present .rp-deck { height: auto; min-height: 0; }
+}
+// One-line breadcrumb above the stage (the stage must not be overlapped by a wrapped second line).
+:is(#{$rp-slides-scope}) {
+    .breadcrumb { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; li { overflow: hidden; text-overflow: ellipsis; min-width: 0; &:last-child { flex: 0 1 auto; } } }
+    #page-navbar { overflow: hidden; }
+}
+@media (max-width: 700px) { :is(#{$rp-slides-scope}) .drawer-toggler { display: none; } }
+body.rp-present.rp-slides .rp-deck { height: auto !important; min-height: 0 !important; }
+
+// ── BEGIN confirmation checks (kit 0.244.0) ───────────────────────────────────────────────────────────
+// A lesson's quick check (ungraded, nothing stored). Static HTML first; raptor.js turns it into large option buttons.
+// App format: 14 px panel, 8 px option buttons, steel hairlines, Blue only for the primary action, status colours for right / wrong.
+// Status colours follow the brand tokens (success, error); the words and icons say the result too, never colour alone.
+.govern-training .gt-check { border: 1px solid var(--rp-steel); border-radius: var(--rp-r-card); padding: 1rem 1.2rem; margin: 1rem 0; max-width: 62ch;
+    .gt-check-label { margin: 0 0 .5rem; font-size: .75em; letter-spacing: .12em; text-transform: uppercase; color: var(--rp-ash); }
+    .gt-check-q { font-weight: 600; font-size: 1.1em; p { margin: 0 0 .4em; } }
+    .gt-check-multi { margin: 0 0 .5em; font-size: .85em; color: var(--rp-ash); }
+    details { margin-top: .6rem; summary { cursor: pointer; } }
+    .gt-check-key { list-style: none; padding-left: 0; li { padding: .2em 0; } .gt-right > strong::before { content: "\2713  "; color: var(--gt-ok); } .gt-wrong > strong::before { content: "\2717  "; color: var(--gt-bad); } }
+}
+.rp-deck .gt-check { max-width: 68ch; background: transparent;
+    .gt-ui { display: grid; gap: .6em; margin: .8em 0 .4em; }
+    .gt-opt { display: flex; align-items: center; gap: .8em; width: 100%; min-height: 3rem; padding: .7em 1em; text-align: left; font: inherit; color: var(--rp-slide-text);
+        background: var(--rp-wash); border: 1px solid var(--rp-slide-line); border-radius: var(--rp-r-btn); cursor: pointer;
+        &:hover:not(:disabled) { border-color: var(--rp-sig); background: var(--rp-wash-faint); }
+        &:focus-visible { outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--rp-ring) 50%, transparent); }
+        &:disabled { cursor: default; color: var(--rp-slide-text); opacity: 1; }
+        &[aria-checked="true"] { border-color: var(--rp-sig); box-shadow: inset 3px 0 0 var(--rp-sig); }
+        &.gt-is-right { border-color: var(--gt-ok); box-shadow: inset 3px 0 0 var(--gt-ok); }
+        &.gt-is-wrong { border-color: var(--gt-bad); box-shadow: inset 3px 0 0 var(--gt-bad); }
+        .gt-mark { flex: 0 0 1.15em; height: 1.15em; border: 2px solid var(--rp-slide-line); border-radius: 50%; position: relative; }
+        &[role="checkbox"] .gt-mark { border-radius: 4px; }
+        &[aria-checked="true"] .gt-mark { border-color: var(--rp-sig); background: var(--rp-sig); }
+        &.gt-is-right .gt-mark { border-color: var(--gt-ok); background: var(--gt-ok); }
+        &.gt-is-wrong .gt-mark { border-color: var(--gt-bad); background: var(--gt-bad); }
+    }
+    .gt-actions { display: flex; gap: .6em; margin-top: .4em; }
+    .gt-result:empty { display: none; }
+    .gt-result { margin-top: .8em; padding: .8em 1em; border-left: 3px solid var(--rp-slide-line); background: var(--rp-raise); border-radius: 0 var(--rp-r-btn) var(--rp-r-btn) 0; color: var(--rp-slide-text);
+        &.gt-ok { border-left-color: var(--gt-ok); } &.gt-bad { border-left-color: var(--gt-bad); }
+        > strong { display: block; } p { margin: .35em 0 0; }
+        &.gt-ok > strong { color: var(--gt-ok); } &.gt-bad > strong { color: var(--gt-bad); } }
+    .gt-check-hint summary { color: var(--rp-ash); }
+    .gt-check-label { color: var(--rp-ash); }
+}
+.rp-check-slide .rp-slide-in > .gt-check { margin-top: 0; border: 0; padding: 0; max-width: 68ch; }
+@media (max-width: 700px) { .rp-deck .gt-check .gt-opt { min-height: 3.2rem; } .rp-deck .gt-check .gt-actions .rp-btn { flex: 1 1 0; } }
+@media (prefers-reduced-motion: reduce) { .rp-deck .gt-check * { transition: none; } }
+// ── END confirmation checks ───────────────────────────────────────────────────────────────────────
+
+// ── Kit player content in the deck (local_governtraining 0.7.0, theme 0.4.0) ───────────────────────────
+// gtplayer.css owns what is INSIDE a slide; the deck stays the frame. Our own rules above keep working when the player is absent.
+// A cut page's section.gt-slide has its own padding and height (for the builder's stage): the frame pads, so reset them.
+.rp-deck .rp-slide-in > .gt-slide { padding: 0; height: auto; overflow: visible; }
+// A scene slide: the drawing takes the room that is left (the stage is one laptop screen: no kicker, tighter padding), the beat bar sits under it.
+.rp-scene-slide .rp-slide-in { padding-top: 1rem; padding-bottom: 1rem;
+    > .rp-kicker { display: none; }
+    > .gt-slide { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: 0;
+        > .gt-slide-title { font-size: 1.45em; margin-bottom: .35em; flex: 0 0 auto; }
+        // The kit's player lays a scene out as a grid (picture left, caption and beat buttons right, gtplayer.css);
+        // the deck only gives it the height left under the slide title, and the picture fills that height.
+        > .gt-scene { flex: 1 1 auto; min-height: 0; margin: 0; grid-template-rows: auto auto 1fr;
+            > .gt-canvas { height: 100%; min-height: 0; aspect-ratio: auto; align-self: stretch; } } } }
+// Without the player its stylesheet is missing too, and a scene's SVG would draw as black blocks: the numbered beats (text) are shown instead.
+.rp-deck:not(.rp-player) .gt-scene svg.gt-canvas { display: none; }
+
+@media print { .rp-deck { display: none !important; } body.path-mod-page.rp-slides .rp-source { display: block !important; } }

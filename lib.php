@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * SCSS callbacks. The brand lives in scss/pre.scss (variables) and scss/post.scss (styles).
+ * SCSS callbacks. The brand lives in scss/pre.scss (variables) and scss/post/ (styles).
  *
  * @package    theme_raptor
  * @copyright  2026 RAPTOR / Cloud TAK
@@ -46,11 +46,17 @@ function theme_raptor_get_pre_scss($theme) {
 }
 
 /**
- * Styles appended after everything else.
+ * Styles appended after everything else: the partials under scss/post/ concatenated in a fixed order.
+ * Order matters (later wins at equal specificity) and every SCSS variable is defined at the root of the result.
  *
  * @param theme_config $theme
  * @return string
  */
 function theme_raptor_get_extra_scss($theme) {
-    return file_get_contents(__DIR__ . '/scss/post.scss');
+    $partials = ['tokens', 'chrome', 'components', 'login', 'training', 'course-landing', 'lesson-slides', 'dark', 'light'];
+    $scss = '';
+    foreach ($partials as $name) {
+        $scss .= file_get_contents(__DIR__ . '/scss/post/_' . $name . '.scss') . "\n";
+    }
+    return $scss;
 }

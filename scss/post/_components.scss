@@ -1,0 +1,256 @@
+// Components in the format of the Cloud TAK app (svelte-tak, shadcn): buttons, forms, cards, tabs, tables, dialogs, menus, badges, alerts,
+// toasts, progress. Colours are RAPTOR's and come from the variables in _tokens, _light and _dark; this file sets shapes, sizes, spacing,
+// borders, shadows and motion. Most radii come from the Bootstrap variables in pre.scss; rules here set what those cannot.
+
+// Motion: 150 ms ease for colour, border and shadow; Bootstrap's own reduced-motion handling stays on.
+.btn, .form-control, .form-select, .form-check-input, .nav-link, .dropdown-item, .page-link, .list-group-item, .card, .mds-nav-pill {
+    transition: color var(--rp-ease), background-color var(--rp-ease), border-color var(--rp-ease), box-shadow var(--rp-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+    .btn, .form-control, .form-select, .form-check-input, .nav-link, .dropdown-item, .page-link, .list-group-item, .card, .mds-nav-pill { transition: none; }
+}
+
+// Buttons: 36 px (sm 32, lg 40), 16 px side padding, 14 px medium text, 8 px corners, no capitals.
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: .875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: var(--rp-r-btn);
+    box-shadow: none;
+}
+.btn-sm, .btn-group-sm > .btn { min-height: 32px; padding: 0 12px; font-size: .875rem; border-radius: var(--rp-r-btn); }
+.btn-lg, .btn-group-lg > .btn { min-height: 40px; padding: 0 24px; font-size: .875rem; border-radius: var(--rp-r-btn); }
+.btn-icon { width: 36px; height: 36px; min-height: 36px; padding: 0; }
+.btn-link { min-height: 0; padding: 0; border-radius: 4px; }
+.btn-close { min-height: 0; padding: .5em; border-radius: var(--rp-r-item); }
+.btn:disabled, .btn.disabled { opacity: .5; }
+.btn-primary {
+    --#{$prefix}btn-hover-bg: #{lighten($tak-navy, 10%)};
+    --#{$prefix}btn-hover-border-color: #{lighten($tak-navy, 10%)};
+}
+.btn-group > .btn:not(:first-child), .btn-group > .btn-group:not(:first-child) > .btn { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.btn-group > .btn:not(:last-child), .btn-group > .btn-group:not(:last-child) > .btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+// Forms: 36 px high, 4 12 padding, 14 px, 8 px corners, hairline border, no inner shadow.
+.form-control, .form-select {
+    font-size: .875rem;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-left: 12px;
+    border-radius: var(--rp-r-btn);
+    box-shadow: none;
+}
+.form-control:not(textarea):not([type="file"]):not([type="color"]), .form-select:not([multiple]):not([size]) { height: 36px; }
+.form-control[type="file"] { height: auto; min-height: 36px; padding-top: 6px; }
+.form-control-sm, .form-select-sm { font-size: .875rem; border-radius: var(--rp-r-btn); }
+.form-control-sm:not(textarea), .form-select-sm:not([multiple]):not([size]) { height: 32px; }
+.form-control-lg, .form-select-lg { font-size: .875rem; border-radius: var(--rp-r-btn); }
+.form-control-lg:not(textarea), .form-select-lg:not([multiple]):not([size]) { height: 40px; }
+textarea.form-control { min-height: 72px; }
+.form-control:focus, .form-select:focus, .form-check-input:focus, .btn:focus-visible, .btn-check:focus-visible + .btn, .page-link:focus {
+    outline: 0;
+    border-color: var(--rp-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--rp-ring) 50%, transparent);
+}
+a:focus-visible, .dropdown-item:focus-visible, .nav-link:focus-visible, .mds-nav-pill:focus-visible {
+    outline: 2px solid var(--rp-ring);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+.form-control.is-invalid:focus, .form-select.is-invalid:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-form-invalid-border-color, #{$tak-error}) 20%, transparent); }
+.form-label, label { font-size: .875rem; font-weight: 500; }
+.form-check-input { box-shadow: none; }
+.form-check-input[type="checkbox"] { border-radius: 4px; }
+.form-check-input[type="radio"] { border-radius: 50%; }
+.form-switch .form-check-input { border-radius: 999px; }
+.input-group > .form-control, .input-group > .form-select, .input-group > .btn { height: 36px; }
+.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+// Cards: 14 px, 1 px hairline, no shadow, 24 px section padding.
+.card {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--rp-r-card);
+    box-shadow: none;
+    --bs-card-spacer-y: 1.5rem;
+    --bs-card-spacer-x: 1.5rem;
+    --bs-card-cap-padding-y: 1rem;
+    --bs-card-cap-padding-x: 1.5rem;
+    > .card-header:first-child { border-radius: calc(var(--rp-r-card) - 1px) calc(var(--rp-r-card) - 1px) 0 0; }
+    > .card-footer:last-child { border-radius: 0 0 calc(var(--rp-r-card) - 1px) calc(var(--rp-r-card) - 1px); }
+}
+.card-title { font-weight: 600; line-height: 1; }
+.activity-item, .course-card, .list-group { border-radius: var(--rp-r-card); }
+.list-group-item:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+.list-group-item:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+
+// Tables: 14 px text, 40 px head cells, 8 px body cells, 1 px row separators, muted hover at 50 %.
+.table, .generaltable, table.flexible {
+    font-size: .875rem;
+    --bs-table-cell-padding-y: .5rem;
+    --bs-table-cell-padding-x: .5rem;
+}
+.generaltable thead th, .table thead th, table.flexible th.header, table thead th {
+    height: 40px;
+    padding: 0 .5rem;
+    vertical-align: middle;
+    font-size: .875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--rp-steel-strong);
+    background: var(--rp-muted);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+.generaltable td, .generaltable tbody th, .table td, .table tbody th { padding: .5rem; vertical-align: middle; border-bottom: 1px solid var(--bs-border-color); }
+.generaltable tbody tr, .table tbody tr { transition: background-color var(--rp-ease); }
+.generaltable tbody tr:hover > *, .table tbody tr:hover > * { background-color: color-mix(in srgb, var(--rp-muted) 50%, transparent); }
+thead th > .commands, thead th > .form-check { display: inline-flex; align-items: center; vertical-align: middle; min-height: 0; margin: 0 0 0 .25rem; }
+thead th > .form-check { margin-left: 0; }
+thead th > .commands:empty { display: none; }
+.table-responsive, .no-overflow { border-radius: var(--rp-r-item); }
+
+// Tabs: a segmented control. The list sits on a muted fill (10 px, 3 px padding); the active tab is a raised surface (8 px, shadow-sm).
+// The course and admin secondary navigation, Bootstrap tabs and the pills used as tabs share the look.
+.secondary-navigation ul.more-nav, .nav-tabs, .nav-pills {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+    padding: 3px;
+    margin-bottom: 0;
+    background-color: var(--rp-tab-list);
+    border: 0;
+    border-radius: var(--rp-r-dialog);
+}
+.nav-pills.nav-fill { width: 100%; }
+.nav-tabs .nav-item, .nav-pills .nav-item { margin: 0; }
+.nav-tabs .nav-link, .nav-pills .nav-link, .secondary-navigation .mds-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 12px;
+    margin: 0;
+    font-size: .875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--rp-r-btn);
+    color: var(--bs-secondary-color);
+}
+.nav-tabs .nav-link:hover, .nav-pills .nav-link:hover, .secondary-navigation .mds-nav-pill:hover { color: var(--bs-body-color); background-color: transparent; }
+.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link, .nav-pills .nav-link.active, .nav-pills .show > .nav-link,
+.secondary-navigation .mds-nav-pill--selected, .secondary-navigation .mds-nav-pill.active,
+.secondary-navigation .navigation.secondarynav-tabbar .mds-nav-pill--selected, .secondary-navigation .navigation.secondarynav-tabbar .mds-nav-pill.active,
+.secondary-navigation .navigation.secondarynav-tabbar .mds-nav-pill--selected:visited {
+    background-color: var(--rp-tab-active);
+    color: var(--bs-body-color);
+    border-color: transparent;
+    box-shadow: var(--rp-shadow-sm);
+}
+.secondary-navigation .mds-nav-pill__indicator, .secondary-navigation .mds-nav-pill.active::before, .secondary-navigation .mds-nav-pill.active::after { display: none; }
+// Moodle's nav component decides what moves into "More" by comparing the list height with its container: both follow the 36 px segmented list.
+.secondary-navigation .navigation.secondarynav-tabbar { background: transparent; height: 36px; }
+.secondary-navigation .navigation.secondarynav-tabbar .nav-item { height: 30px; }
+.secondary-navigation .navigation.secondarynav-tabbar .more-nav { gap: 0; }
+
+// Dialogs: 10 px, hairline, shadow-lg, 24 px padding, 32 rem wide, black 50 % overlay.
+.modal-dialog:focus, .modal-dialog:focus-visible, .modal-content:focus, .modal-content:focus-visible, .modal:focus { outline: 0; }
+.modal-content {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--rp-r-dialog);
+    box-shadow: var(--rp-shadow-lg);
+}
+.modal-header { padding: 24px 24px 0; border-bottom: 0; }
+.modal-body { padding: 16px 24px; }
+.modal-footer { padding: 0 24px 24px; border-top: 0; gap: 8px; }
+.modal-footer > * { margin: 0; }
+.modal-title { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.modal-dialog:not(.modal-lg):not(.modal-xl):not(.modal-sm):not(.modal-fullscreen) { --bs-modal-width: 32rem; }
+.modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: .5; }
+.modal.fade .modal-dialog { transition: transform var(--rp-overlay); }
+.modal-backdrop.fade, .modal.fade { transition: opacity var(--rp-overlay); }
+@media (prefers-reduced-motion: reduce) { .modal.fade .modal-dialog, .modal-backdrop.fade, .modal.fade { transition: none; } }
+.offcanvas { border-radius: 0; }
+
+// Menus and popovers: 8 px panel with a hairline, 4 px padding, 6 px items with 8 12 padding.
+.dropdown-menu, .popover, .popover-region-container, .tooltip-inner {
+    border-radius: var(--rp-r-btn);
+}
+.dropdown-menu {
+    padding: 4px;
+    border: 1px solid var(--bs-border-color);
+    box-shadow: var(--rp-shadow-md);
+    min-width: 8rem;
+    font-size: .875rem;
+}
+.dropdown-item { padding: 8px 12px; border-radius: var(--rp-r-item); font-size: .875rem; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.dropdown-divider { margin: 4px -4px; }
+.dropdown-header { padding: 8px 12px; text-transform: none; letter-spacing: 0; }
+.popover, .popover-region-container { border: 1px solid var(--bs-border-color); box-shadow: var(--rp-shadow-md); }
+.popover-region-container { overflow: hidden; }
+.tooltip-inner { padding: 6px 12px; font-size: .75rem; }
+.select2-dropdown, .form-autocomplete-suggestions { border-radius: var(--rp-r-btn); }
+.form-autocomplete-suggestions li { border-radius: var(--rp-r-item); }
+
+// Badges: 8 px, 12 px, medium, sentence case.
+.badge {
+    padding: 2px 8px;
+    font-size: .75rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: var(--rp-r-btn);
+}
+.badge.rounded-pill { border-radius: 999px; }
+
+// Alerts: 10 px, 1 px border, 16 12 padding.
+.alert {
+    padding: 12px 16px;
+    font-size: .875rem;
+    border: 1px solid;
+    border-radius: var(--rp-r-dialog);
+    box-shadow: none;
+}
+.alert-success { color: darken($tak-success, 15%); background-color: $tak-success-bg; border-color: rgba($tak-success, .35); }
+.alert-warning { color: $tak-warning;              background-color: $tak-warning-bg; border-color: rgba($tak-warning, .25); }
+.alert-danger  { color: $tak-error;                background-color: $tak-error-bg;   border-color: rgba($tak-error, .35); }
+
+// Toasts: 16 px, hairline, padding 16.
+.toast, .toast-wrapper .toast {
+    padding: 16px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--rp-r-toast);
+    box-shadow: var(--rp-shadow-lg);
+    font-size: .875rem;
+}
+.toast-header, .toast-body { background: transparent; border: 0; padding: 0; }
+
+// Progress bars: keep their colour, round, 8 px high.
+.progress, .progress-stacked { height: 8px; border-radius: 999px; overflow: hidden; }
+.progress-bar { border-radius: 999px; }
+
+// Pagination and list items follow the button corners.
+.page-link { font-size: .875rem; }
+.page-item:first-child .page-link { border-top-left-radius: var(--rp-r-btn); border-bottom-left-radius: var(--rp-r-btn); }
+.page-item:last-child .page-link { border-top-right-radius: var(--rp-r-btn); border-bottom-right-radius: var(--rp-r-btn); }
+
+// Headings and labels: sentence case everywhere (the app uppercases only tiny eyebrow labels).
+.card-header, legend, .fheader, .section-title, th { text-transform: none; letter-spacing: 0; }
+
+// Focus rings of the bar toggles follow the button corners.
+.usermenu .dropdown-toggle, .popover-region-toggle, .btn-open, .navbar-toggler, [data-toggler="drawers"] { border-radius: var(--rp-r-btn); }

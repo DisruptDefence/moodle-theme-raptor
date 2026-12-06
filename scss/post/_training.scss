@@ -1,0 +1,78 @@
+// GOVERN² training content (pages built by local_governtraining).
+// Classification markings hidden per user request 2026-12-06
+.govern-marking {
+    display: none;
+}
+// Hide empty section 0 (General) in GOVERN² training courses
+.format-topics .section.main#section-0:not(:has(.activity)) {
+    display: none;
+}
+.govern-training {
+    max-width: 52rem;
+    line-height: 1.6;
+    .govern-marking:last-child {
+        margin: 1.5rem 0 .5rem;
+    }
+    h2 {
+        font-size: 1.25rem;
+        margin-top: 1.75rem;
+    }
+    aside.callout {
+        border-left: 4px solid $tak-blue;
+        background: var(--rp-muted);
+        padding: .6rem .9rem;
+        margin: 1rem 0;
+        border-radius: 0 var(--rp-r-btn) var(--rp-r-btn) 0;
+        > strong:first-child {
+            display: block;
+            margin-bottom: .25rem;
+        }
+    }
+    aside.callout-warning,
+    aside.callout-caution {
+        border-color: $tak-warning;
+        background: $tak-warning-bg;
+    }
+    aside.callout-security {
+        border-color: $tak-error;
+        background: $tak-error-bg;
+    }
+    aside.callout-tip {
+        border-color: $tak-success;
+        background: $tak-success-bg;
+    }
+    figure {
+        margin: 1rem 0;
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--bs-border-color);
+            border-radius: $border-radius;
+        }
+        figcaption {
+            font-size: .85rem;
+            color: $tak-slate;
+            margin-top: .25rem;
+        }
+    }
+    figure.placeholder {
+        border: 2px dashed $tak-ring;
+        padding: 1.5rem;
+        text-align: center;
+        color: $tak-slate;
+    }
+    ol.steps li {
+        margin: .5rem 0;
+    }
+    .ui {
+        font-family: $font-family-monospace;
+        font-size: .85em;
+        color: $tak-slate;
+    }
+}
+.govern-meta {
+    color: $tak-slate;
+    font-size: .9rem;
+}
+// Plain lesson text keeps a readable measure; tables, cards, slides and tiles use the full width.
+.govern-training > p, .govern-training > ul, .govern-training > ol { max-width: 75ch; }
