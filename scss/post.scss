@@ -313,8 +313,18 @@ body.pagelayout-login #page .login-layout-left {
     }
 }
 // Right panel: Ink page in dark (Boost paints it flat grey), plain white in light.
+// Login page needs solid backgrounds (topo only on left panel)
 [data-bs-theme="dark"] body.pagelayout-login #page,
-[data-bs-theme="dark"] .pagelayout-login #page { background-color: $rp-black; }
+[data-bs-theme="dark"] .pagelayout-login #page {
+    background-color: $rp-black;
+}
+[data-bs-theme="dark"] body.pagelayout-login,
+[data-bs-theme="dark"] html:has(body.pagelayout-login) {
+    background-color: $rp-black;
+}
+[data-bs-theme="dark"] html:has(body.pagelayout-login)::before {
+    display: none;  // No topo on login page background
+}
 [data-bs-theme="dark"] .pagelayout-login .login-layout-right { background-color: $rp-black; }
 [data-bs-theme="dark"] .pagelayout-login .login-container {
     background-color: $rp-carbon;
@@ -832,6 +842,14 @@ html:not([data-bs-theme="dark"]) {
     // Login: Black brand panel on the left as before; right side Paper with a white hairline card, sharp corners.
     body.pagelayout-login #page, .pagelayout-login #page { background-color: $lt-paper; }
     .pagelayout-login .login-layout-right { background-color: $lt-paper; }
+    // Login page: solid background, no topo
+    body.pagelayout-login,
+    html:has(body.pagelayout-login) {
+        background-color: $lt-paper;
+    }
+    html:has(body.pagelayout-login)::before {
+        display: none;  // No topo on login page
+    }
     .pagelayout-login .login-container {
         background-color: #FFFFFF; border: 1px solid $lt-hairline; border-radius: 4px; padding: 1.5rem;
         .text-secondary, .text-muted { color: $lt-muted !important; }
