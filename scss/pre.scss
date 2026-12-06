@@ -1,49 +1,49 @@
-// RAPTOR brand variables (raptor-brand guide 0.3, fixed light values; dark values are in post.scss).
+// RAPTOR brand variables. Colours, radii and motion are the guide's, through scss/_raptor-tokens.scss; nothing is typed by hand here.
 // Names keep the $tak-* prefix of the original theme. Loaded before Boost, so these win over Boost's !default values.
 
-// Core.
-$tak-navy:        #0F172B;   // --tak-primary: headers, primary buttons.
-$tak-blue:        #286FE1;   // --secondary: highlight (4.72:1 as text on white, 4.51:1 under Snow text).
-$tak-blue-strong: #115BCC;   // --secondary-strong: blue fills that carry white text.
-$tak-blue-bright: #3B82F6;   // dark theme primary: buttons and links on Ink.
-$tak-blue-ring:   #8EC5FF;   // dark theme focus ring (Blue 300).
-$tak-ink:         #020618;   // --tak-foreground: body text.
-$tak-snow:        #F8FAFC;   // --tak-primary-foreground: text on navy / blue.
-$tak-mist:        #F1F5F9;   // --tak-muted: muted backgrounds, hover.
-$tak-slate:       #5F718B;   // --tak-muted-foreground: helper text.
-$tak-border:      #CAD5E2;   // --tak-border.
-$tak-input:       #8996A8;   // --tak-input.
-$tak-ring:        #8596AE;   // --tak-ring.
-// Links: the guide's Blue (4.72:1 on white).
-$tak-link:        #286FE1;
+// Core. Every value comes from the guide through scss/_raptor-tokens.scss (vendored by scripts/sync_tokens.sh, prefix $rt-).
+// $rt-aa-* are the guide's AA companions (not the app's values): the passing replacements that Moodle light uses for text, borders and rings.
+$tak-navy:        $rt-primary;              // headers, primary buttons.
+$tak-blue:        $rt-aa-secondary;         // highlight (4.72:1 as text on white, 4.51:1 under Snow text).
+$tak-blue-strong: $rt-secondary-strong;     // blue fills that carry white text.
+$tak-blue-bright: $rt-dark-primary;         // dark theme primary: buttons and links on Black.
+$tak-blue-ring:   $rt-dark-ring;            // dark theme focus ring (Blue 300).
+$tak-ink:         $rt-foreground;           // body text.
+$tak-snow:        $rt-primary-foreground;   // text on navy / blue.
+$tak-mist:        $rt-muted;                // muted backgrounds, hover.
+$tak-slate:       $rt-aa-muted-foreground;  // helper text.
+$tak-border:      $rt-border;
+$tak-input:       $rt-aa-input;             // field border, 3:1.
+$tak-ring:        $rt-aa-ring;              // focus ring, light.
+// Links: the guide's AA Blue (4.72:1 on white).
+$tak-link:        $rt-aa-secondary;
 // Status.
-$tak-success:     #308438;
-$tak-success-bg:  #F3FDF5;
-$tak-warning:     #6F3A18;
-$tak-warning-bg:  #F9E899;
-$tak-error:       #CB2C66;
-$tak-error-bg:    #FCF3F2;
-$tak-destructive: #D70000;
+$tak-success:     $rt-aa-success;
+$tak-success-bg:  $rt-success-muted;
+$tak-warning:     $rt-aa-warning;           // the admin console's brown (text); the app's amber fails 4.5:1.
+$tak-warning-bg:  $rt-warning-muted;
+$tak-error:       $rt-error;
+$tak-error-bg:    $rt-error-muted;
+$tak-destructive: $rt-aa-destructive;
 // Platform accent: Domestic. No gold in the palette.
-$tak-steel:       #3E4042;   // dark hairline (gunmetal).
-$tak-band-edge:   #314158;   // light theme edge of Navy bands.
-$tak-card-dark:   #0F172B;
-$tak-slate-800:   #1D293D;
-$tak-slate-400:   #90A1B9;
-$tak-platform-blue: #2180E7; // Domestic accent in the Navy slides of the light theme (lines and ticks only).
+$tak-steel:       $rt-steel-high;           // hairline on navy slides.
+$tak-band-edge:   $rt-slate-700;            // light theme edge of Navy bands.
+$tak-card-dark:   $rt-primary;
+$tak-slate-800:   $rt-slate-800;
+$tak-slate-400:   $rt-slate-400;
+$tak-platform-blue: $rt-moodle-platform-blue-navy; // Domestic accent in the Navy slides of the light theme (lines and ticks only).
 
-// DARK palette (raptor-brand guide 0.3, "black not blue", 2026-12-05): neutral black and gunmetal from the logos.
-// Navy is a light-theme brand colour; dark uses these. Light theme does not use them.
-$rp-black:     #060607;   // page; text on Blue buttons.
-$rp-carbon:    #0D0E10;   // cards, panels, menus, modals, bands, side menu.
-$rp-graphite:  #141518;   // table heads, hover, quiet fills.
-$rp-gunmetal:  #1B1D21;   // inputs, topmost layer.
-$rp-steel:     #2A2D33;   // hairlines, borders.
-$rp-steel-hi:  #3A3E45;   // band edge.
-$rp-frost:     #F4F4F5;   // text.
-$rp-ash:       #A3A6AD;   // helper text (8.3:1 on Black).
-$rp-field:     #63676E;   // field outline (3.6:1 on Black, 3.4:1 on Carbon).
-$rp-sig:       #1F7EE6;   // Domestic accent line on dark (5.0:1 on Black).
+// DARK palette (guide: "black not blue"): neutral black and gunmetal from the logos. Light theme does not use them.
+$rp-black:     $rt-black;     // page; text on Blue buttons.
+$rp-carbon:    $rt-carbon;    // cards, panels, menus, modals, bands, side menu.
+$rp-graphite:  $rt-graphite;  // table heads, hover, quiet fills.
+$rp-gunmetal:  $rt-gunmetal;  // inputs, topmost layer.
+$rp-steel:     $rt-steel-line;  // hairlines, borders.
+$rp-steel-hi:  $rt-steel-high;  // band edge.
+$rp-frost:     $rt-frost;     // text.
+$rp-ash:       $rt-ash;       // helper text (8.3:1 on Black).
+$rp-field:     $rt-dark-input;  // field outline.
+$rp-sig:       $rt-dark-platform-blue;  // Domestic accent line on dark.
 
 // Bootstrap / Boost.
 $primary:   $tak-navy;
@@ -52,7 +52,7 @@ $success:   $tak-success;
 $warning:   $tak-warning-bg;
 $danger:    $tak-error;
 
-$body-bg:    #FFFFFF;
+$body-bg:    $rt-background;
 $body-color: $tak-ink;
 $link-color: $tak-link;
 $border-color: $tak-border;
@@ -64,22 +64,22 @@ $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, 
 
 // Corners and shapes in the format of the Cloud TAK app (svelte-tak, shadcn; raptor-brand/docs/app-reference.md).
 // Bootstrap derives most Moodle components from these, so they are fixed here rather than piled up as overrides.
-$border-radius:    8px;    // buttons, inputs, selects, badges, tooltips, menu panels
-$border-radius-sm: 6px;    // menu and select items
-$border-radius-lg: 10px;   // dialogs, alerts, tab lists
-$border-radius-pill: 999px;
-$card-border-radius:  14px;
-$modal-content-border-radius: 10px;
-$dropdown-border-radius: 8px;
+$border-radius:    $rt-radius-md;    // buttons, inputs, selects, badges, tooltips, menu panels
+$border-radius-sm: $rt-radius-sm;    // menu and select items
+$border-radius-lg: $rt-radius-lg;   // dialogs, alerts, tab lists
+$border-radius-pill: $rt-radius-full;
+$card-border-radius:  $rt-radius-xl;
+$modal-content-border-radius: $rt-radius-lg;
+$dropdown-border-radius: $rt-radius-md;
 $modal-md: 32rem;
 $card-spacer-x: 1.5rem;
 $card-spacer-y: 1.5rem;
 $progress-height: .5rem;
-$progress-border-radius: 999px;
-$btn-transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
-$input-transition: border-color .15s ease, box-shadow .15s ease;
-$form-check-input-border-radius: 4px;
-$form-switch-border-radius: 999px;
+$progress-border-radius: $rt-radius-full;
+$btn-transition: color $rt-duration-fast $rt-ease, background-color $rt-duration-fast $rt-ease, border-color $rt-duration-fast $rt-ease, box-shadow $rt-duration-fast $rt-ease;
+$input-transition: border-color $rt-duration-fast $rt-ease, box-shadow $rt-duration-fast $rt-ease;
+$form-check-input-border-radius: $rt-radius-xs;
+$form-switch-border-radius: $rt-radius-full;
 $btn-font-weight: 500;
 $headings-font-weight: 700;
 $font-weight-bold: 700;

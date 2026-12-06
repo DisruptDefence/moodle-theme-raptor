@@ -38,12 +38,12 @@ html:not([data-bs-theme="dark"]) {
     body.pagelayout-login #page, .pagelayout-login #page { background-color: $lt-paper; }
     .pagelayout-login .login-layout-right { background-color: $lt-paper; }
     .pagelayout-login .login-container {
-        background-color: #FFFFFF; border: 1px solid $lt-hairline; padding: 1.5rem;
+        background-color: $rt-white; border: 1px solid $lt-hairline; padding: 1.5rem;
         .text-secondary, .text-muted { color: $lt-muted !important; }
     }
     .pagelayout-login .login-form .login-input-wrapper .form-control,
     .pagelayout-login .login-form .login-input-wrapper .form-control:hover,
-    .pagelayout-login .login-form .login-input-wrapper .form-control:focus { background-color: #FFFFFF; }
+    .pagelayout-login .login-form .login-input-wrapper .form-control:focus { background-color: $rt-white; }
 }
 .pagelayout-login {
     .login-layout-left {
@@ -122,8 +122,8 @@ html[data-bs-theme] body.pagelayout-login {
     .loginform h1.h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
     .login-form .form-label { font-size: .875rem; font-weight: 500; }
     .login-form .toggle-sensitive-wrapper {
-        .form-control { border-radius: 8px 0 0 8px; }
-        .toggle-sensitive-btn { height: 36px; border-radius: 0 8px 8px 0; }
+        .form-control { border-radius: $rt-radius-md 0 0 $rt-radius-md; }
+        .toggle-sensitive-btn { height: 36px; border-radius: 0 $rt-radius-md $rt-radius-md 0; }
     }
 }
 
@@ -131,9 +131,9 @@ html[data-bs-theme] body.pagelayout-login {
 .rp-login-mode {
     position: fixed; top: 10px; right: 12px; z-index: 2100;
     width: 34px; height: 34px; display: grid; place-items: center; padding: 0; cursor: pointer;
-    border-radius: var(--rp-r-btn); border: 1px solid var(--rp-steel, #6e7074);
-    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #0f172b);
+    border-radius: var(--rp-r-btn); border: 1px solid var(--rp-steel, #{$rt-moodle-steel-strong});
+    background: var(--bs-body-bg, #{$rt-white}); color: var(--bs-body-color, #{$rt-primary});
     svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     &:hover { border-color: currentColor; }
-    &:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+    &:focus-visible { outline: 3px solid $rt-secondary; outline-offset: 2px; }
 }

@@ -3,17 +3,17 @@
 
 // Light palette ("calm and crisp"). Defined here, at the root, because _light.scss and others use them: a variable defined
 // inside a nested block and used outside makes scssphp fail and the whole page loses its CSS.
-$lt-paper:     #F6F6F7;   // page
-$lt-band:      #E4E6E9;   // top bar, footer
-$lt-fog:       #E9EAEC;   // side menu, muted fills, table heads, hover
-$lt-hairline:  #D4D6DA;   // borders on White and Paper
-$lt-hairline-hi: #C7CACF; // band edges, stronger separators
-$lt-edge:      #3A3E45;   // 2 px accent line on one edge of a band (Steel high)
-$lt-field:     #767A82;   // field outline (4.3:1 on White)
-$lt-text:      #1B1D21;   // body text
-$lt-head:      #0D0E10;   // headings
-$lt-muted:     #5B5F66;   // helper text
-$lt-link:      #2064D4;   // link text (4.5:1 and more on Paper and Fog)
+$lt-paper:     $rt-moodle-paper;       // page
+$lt-band:      $rt-moodle-band;        // top bar, footer
+$lt-fog:       $rt-moodle-fog;         // side menu, muted fills, table heads, hover
+$lt-hairline:  $rt-moodle-hairline;    // borders on White and Paper
+$lt-hairline-hi: $rt-moodle-hairline-hi; // band edges, stronger separators
+$lt-edge:      $rt-steel-high;         // 2 px accent line on one edge of a band
+$lt-field:     $rt-moodle-field;       // field outline (4.3:1 on White)
+$lt-text:      $rt-gunmetal;           // body text
+$lt-head:      $rt-carbon;             // headings
+$lt-muted:     $rt-moodle-muted;       // helper text
+$lt-link:      $rt-moodle-link;        // link text (4.5:1 and more on Paper and Fog)
 
 @font-face {
     font-family: "Inter";
@@ -38,7 +38,8 @@ body::before {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    // The artwork is pale lines: light mode inverts them to grey lines on the light page (guide: topo 7 % light, 8 % dark).
+    // The artwork is pale lines: light mode inverts them to grey lines on the light page. Opacity as approved in the renders and
+    // stated in the guide (Topo line texture): light 8 % inverted, dark 3.5 %. check_format.mjs measures both.
     opacity: 0.08;
     filter: grayscale(100%) invert(1);
     z-index: -1;
@@ -48,21 +49,21 @@ body::before {
 
 // Shape and motion tokens: the app's corners, shadows (Tailwind v4 scale) and timings.
 :root {
-    --rp-r-btn: 8px;
-    --rp-r-item: 6px;
-    --rp-r-dialog: 10px;
-    --rp-r-card: 14px;
-    --rp-r-toast: 16px;
-    --rp-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, .05);
-    --rp-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1);
-    --rp-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -2px rgba(0, 0, 0, .1);
-    --rp-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
-    --rp-ease: .15s ease;
-    --rp-overlay: .2s ease;
-    --rp-tab-list: var(--rp-muted);
-    --rp-tab-active: #FFFFFF;
-    --gt-ok: #2C8034;
-    --gt-bad: #CB2C66;
+    --rp-r-btn: #{$rt-radius-md};
+    --rp-r-item: #{$rt-radius-sm};
+    --rp-r-dialog: #{$rt-radius-lg};
+    --rp-r-card: #{$rt-radius-xl};
+    --rp-r-toast: #{$rt-radius-2xl};
+    --rp-shadow-xs: #{$rt-shadow-xs};
+    --rp-shadow-sm: #{$rt-shadow-sm};
+    --rp-shadow-md: #{$rt-shadow-md};
+    --rp-shadow-lg: #{$rt-shadow-lg};
+    --rp-ease: #{$rt-duration-fast} #{$rt-ease};
+    --rp-overlay: #{$rt-duration-overlay} #{$rt-ease};
+        --rp-tab-list: var(--rp-muted);
+    --rp-tab-active: #{$rt-card};
+    --gt-ok: #{$rt-moodle-ok};
+    --gt-bad: #{$rt-error};
 }
 [data-bs-theme="dark"] {
     --rp-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, .4);
@@ -70,8 +71,8 @@ body::before {
     --rp-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .5), 0 2px 4px -2px rgba(0, 0, 0, .5);
     --rp-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .6), 0 4px 6px -4px rgba(0, 0, 0, .6);
     --rp-tab-active: #{$rp-gunmetal};
-    --gt-ok: #67BB6B;
-    --gt-bad: #F57597;
+    --gt-ok: #{$rt-dark-success};
+    --gt-bad: #{$rt-dark-error};
 }
 
 // Brand tokens as CSS variables; light values are the guide's fixed palette, dark values override below.
@@ -80,19 +81,19 @@ body::before {
     --rp-band-fg: #{$tak-snow};
     --rp-band-border: #{$tak-band-edge};
     --rp-steel: #{$tak-border};
-    --rp-steel-strong: #6E7074;
-    --rp-accent: #036FD6;
+    --rp-steel-strong: #{$rt-moodle-steel-strong};
+    --rp-accent: #{$rt-platform-blue};
     --rp-ring: #{$tak-ring};
-    --rp-card: #FFFFFF;
+    --rp-card: #{$rt-card};
     --rp-muted: #{$tak-mist};
     // Slides, hero, present mode: Navy surfaces in light, Carbon / Black in dark (values below).
     --rp-raise: #{$tak-slate-800};
-    --rp-ash: #90A1B9;
-    --rp-slide-text: #e2e8f0;
-    --rp-slide-line: #62748E;
+    --rp-ash: #{$rt-slate-400};
+    --rp-slide-text: #{$rt-input};
+    --rp-slide-line: #{$rt-muted-foreground};
     --rp-slide-steel: #{$tak-steel};
-    --rp-wash: rgba(248, 250, 252, .05);
-    --rp-wash-faint: rgba(248, 250, 252, .04);
+    --rp-wash: #{rgba($rt-primary-foreground, .05)};
+    --rp-wash-faint: #{rgba($rt-primary-foreground, .04)};
     --rp-sig: #{$tak-platform-blue};
     --rp-present-bg: #{$tak-ink};
     --rp-login-left: #{$tak-ink};
@@ -103,18 +104,18 @@ body::before {
     --rp-band-fg: #{$rp-frost};
     --rp-band-border: #{$rp-steel-hi};
     --rp-steel: #{$rp-steel};
-    --rp-steel-strong: #7D7F81;
+    --rp-steel-strong: #{$rt-dark-steel-strong};
     --rp-accent: #{$rp-sig};
     --rp-ring: #{$tak-blue-ring};
     --rp-card: #{$rp-carbon};
     --rp-muted: #{$rp-graphite};
     --rp-raise: #{$rp-graphite};
     --rp-ash: #{$rp-ash};
-    --rp-slide-text: #E4E4E7;
+    --rp-slide-text: #{$rt-moodle-slide-text};
     --rp-slide-line: #{$rp-field};
     --rp-slide-steel: #{$rp-steel-hi};
-    --rp-wash: rgba(244, 244, 245, .05);
-    --rp-wash-faint: rgba(244, 244, 245, .04);
+    --rp-wash: #{rgba($rt-frost, .05)};
+    --rp-wash-faint: #{rgba($rt-frost, .04)};
     --rp-sig: #{$rp-sig};
     --rp-present-bg: #{$rp-black};
     --rp-login-left: #{$rp-black};
@@ -153,13 +154,13 @@ body::before {
     --bs-list-group-bg: #{$rp-carbon};
     --bs-list-group-border-color: #{$rp-steel};
     --bs-table-bg: transparent;
-    --bs-table-striped-bg: rgba(244, 244, 245, .04);
+    --bs-table-striped-bg: #{rgba($rt-frost, .04)};
     --bs-form-control-bg: #{$rp-gunmetal};
     --bs-white: #{$rp-carbon};
     --bs-gray-100: #{$rp-carbon};
     --bs-gray-200: #{$rp-graphite};
     --bs-gray-300: #{$rp-steel};
-    --bs-focus-ring-color: rgba(142, 197, 255, .5);
+    --bs-focus-ring-color: #{rgba($rt-dark-ring, .5)};
     --mds-focus-default: #{$tak-blue-ring};
     // Active rows: Boost paints them with $primary (Navy); in dark they are Graphite, or Blue strong where a fill is a control.
     --bs-dropdown-link-active-bg: #{$rp-graphite};
@@ -182,7 +183,7 @@ html:not([data-bs-theme="dark"]) {
     --rp-steel: #{$lt-hairline};
     --rp-steel-strong: #{$lt-field};
     --rp-accent: #{$tak-blue};
-    --rp-card: #FFFFFF;
+    --rp-card: #{$rt-card};
     --rp-muted: #{$lt-fog};
     // Bands, hero, slides: light surfaces. Present mode: Paper.
     --rp-band: #{$lt-band};
@@ -193,12 +194,12 @@ html:not([data-bs-theme="dark"]) {
     --rp-slide-text: #{$lt-text};
     --rp-slide-line: #{$lt-field};
     --rp-slide-steel: #{$lt-hairline};
-    --rp-wash: rgba(13, 14, 16, .04);
-    --rp-wash-faint: rgba(13, 14, 16, .03);
+    --rp-wash: #{rgba($rt-carbon, .04)};
+    --rp-wash-faint: #{rgba($rt-carbon, .03)};
     --rp-sig: #{$tak-blue};
     --rp-present-bg: #{$lt-paper};
     --rp-login-left: #{$rp-black};
-    --rp-btn-ink: #FFFFFF;
+    --rp-btn-ink: #{$rt-white};
 
     --bs-body-bg: #{$lt-paper};
     --bs-body-bg-rgb: 246, 246, 247;
@@ -221,33 +222,33 @@ html:not([data-bs-theme="dark"]) {
     --bs-link-hover-color: #{$tak-blue-strong};
     --bs-link-hover-color-rgb: 17, 91, 204;
     --bs-heading-color: #{$lt-head};
-    --bs-card-bg: #FFFFFF;
+    --bs-card-bg: #{$rt-white};
     --bs-card-cap-bg: #{$lt-fog};
-    --bs-dropdown-bg: #FFFFFF;
+    --bs-dropdown-bg: #{$rt-white};
     --bs-dropdown-border-color: #{$lt-hairline};
     --bs-dropdown-link-hover-bg: #{$lt-fog};
-    --bs-modal-bg: #FFFFFF;
+    --bs-modal-bg: #{$rt-white};
     --bs-modal-border-color: #{$lt-hairline};
-    --bs-popover-bg: #FFFFFF;
-    --bs-list-group-bg: #FFFFFF;
+    --bs-popover-bg: #{$rt-white};
+    --bs-list-group-bg: #{$rt-white};
     --bs-list-group-border-color: #{$lt-hairline};
-    --bs-form-control-bg: #FFFFFF;
-    --bs-table-striped-bg: rgba(13, 14, 16, .03);
-    --bs-white: #FFFFFF;
+    --bs-form-control-bg: #{$rt-white};
+    --bs-table-striped-bg: #{rgba($rt-carbon, .03)};
+    --bs-white: #{$rt-white};
     --bs-gray-100: #{$lt-paper};
     --bs-gray-200: #{$lt-fog};
     --bs-gray-300: #{$lt-hairline};
     --bs-dropdown-link-active-bg: #{$lt-fog};
     --bs-dropdown-link-active-color: #{$lt-head};
-    --bs-list-group-active-bg: #FFFFFF;
+    --bs-list-group-active-bg: #{$rt-white};
     --bs-list-group-active-color: #{$lt-head};
     --bs-list-group-active-border-color: #{$lt-hairline-hi};
     --bs-nav-pills-link-active-bg: #{$tak-blue-strong};
     --bs-pagination-active-bg: #{$tak-blue-strong};
     --bs-pagination-active-border-color: #{$tak-blue-strong};
-    --bs-pagination-bg: #FFFFFF;
+    --bs-pagination-bg: #{$rt-white};
     --bs-pagination-border-color: #{$lt-hairline};
     --bs-pagination-hover-bg: #{$lt-fog};
-    --bs-focus-ring-color: rgba(40, 111, 225, .45);
-    --mds-focus-default: #{$tak-blue};
+    --bs-focus-ring-color: #{rgba($rt-aa-ring, .5)};
+    --mds-focus-default: #{$tak-ring};
 }

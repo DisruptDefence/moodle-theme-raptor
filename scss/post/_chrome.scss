@@ -124,10 +124,10 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #f8fafc) inset !important;
-    box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #f8fafc) inset !important;
-    -webkit-text-fill-color: var(--bs-body-color, #0f172b) !important;
-    caret-color: var(--bs-body-color, #0f172b);
+    -webkit-box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #{$rt-primary-foreground}) inset !important;
+    box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #{$rt-primary-foreground}) inset !important;
+    -webkit-text-fill-color: var(--bs-body-color, #{$rt-primary}) !important;
+    caret-color: var(--bs-body-color, #{$rt-primary});
     transition: background-color 600000s 0s;
 }
 

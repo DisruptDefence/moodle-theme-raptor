@@ -3,6 +3,7 @@
 [data-bs-theme="dark"] .popover, [data-bs-theme="dark"] .popover-region-container { background-color: $rp-carbon; }
 [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { border-color: $rp-field; background-color: $rp-gunmetal; color: $rp-frost; }
 [data-bs-theme="dark"] .form-control::placeholder { color: $rp-ash; }
+[data-bs-theme="dark"] .form-control:focus, [data-bs-theme="dark"] .form-select:focus { border-color: var(--rp-ring); }
 [data-bs-theme="dark"] .generaltable thead th, [data-bs-theme="dark"] .table thead th, [data-bs-theme="dark"] table.flexible th.header { background: $rp-graphite; } // steel label on Graphite: 4.5:1+
 [data-bs-theme="dark"] {
     .btn-primary {
@@ -23,9 +24,9 @@
     .btn-secondary, .btn-outline-secondary { --bs-btn-color: #{$rp-frost}; --bs-btn-border-color: #{$rp-field}; --bs-btn-hover-bg: #{$rp-graphite}; --bs-btn-hover-color: #{$rp-frost}; --bs-btn-hover-border-color: #{$rp-field}; --bs-btn-bg: transparent; }
     .text-muted,
     .login-layout .text-secondary { color: $rp-ash !important; }
-    .alert-success { color: #67BB6B; background-color: #152A16; border-color: #308438; }
-    .alert-warning { color: #F4BF3F; background-color: #362607; border-color: #F4BF3F; }
-    .alert-danger  { color: #F57597; background-color: #38191E; border-color: #F57597; }
+    .alert-success { color: $rt-dark-success; background-color: $rt-dark-success-muted; border-color: $rt-aa-success; }
+    .alert-warning { color: $rt-dark-warning; background-color: $rt-dark-warning-muted; border-color: $rt-dark-warning; }
+    .alert-danger  { color: $rt-dark-error; background-color: $rt-dark-error-muted; border-color: $rt-dark-error; }
     .alert-info    { color: $rp-frost; background-color: $rp-graphite; border-color: $rp-steel; }
     .bg-light, .bg-white { background-color: $rp-carbon !important; }
     .bg-body-tertiary, .bg-body-secondary { background-color: $rp-graphite !important; }
@@ -44,7 +45,7 @@
         border: 1px solid $rp-steel;
     }
     .drawer, #page.drawers .main-inner { border-color: $rp-steel; }
-    .govern-training aside.callout-warning, .govern-training aside.callout-caution { background: #362607; border-color: #F4BF3F; }
-    .govern-training aside.callout-security { background: #38191E; border-color: #F57597; }
-    .govern-training aside.callout-tip { background: #152A16; border-color: #67BB6B; }
+    .govern-training aside.callout-warning, .govern-training aside.callout-caution { background: $rt-dark-warning-muted; border-color: $rt-dark-warning; }
+    .govern-training aside.callout-security { background: $rt-dark-error-muted; border-color: $rt-dark-error; }
+    .govern-training aside.callout-tip { background: $rt-dark-success-muted; border-color: $rt-dark-success; }
 }

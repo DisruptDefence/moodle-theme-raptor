@@ -42,7 +42,8 @@ function theme_raptor_get_main_scss_content($theme) {
  * @return string
  */
 function theme_raptor_get_pre_scss($theme) {
-    return file_get_contents(__DIR__ . '/scss/pre.scss');
+    // The guide's tokens (vendored by scripts/sync_tokens.sh) come first so pre.scss and every post partial can use the $rt-* variables.
+    return file_get_contents(__DIR__ . '/scss/_raptor-tokens.scss') . "\n" . file_get_contents(__DIR__ . '/scss/pre.scss');
 }
 
 /**

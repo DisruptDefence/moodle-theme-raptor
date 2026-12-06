@@ -29,7 +29,7 @@
 .btn-sm, .btn-group-sm > .btn { min-height: 32px; padding: 0 12px; font-size: .875rem; border-radius: var(--rp-r-btn); }
 .btn-lg, .btn-group-lg > .btn { min-height: 40px; padding: 0 24px; font-size: .875rem; border-radius: var(--rp-r-btn); }
 .btn-icon { width: 36px; height: 36px; min-height: 36px; padding: 0; }
-.btn-link { min-height: 0; padding: 0; border-radius: 4px; }
+.btn-link { min-height: 0; padding: 0; border-radius: $rt-radius-xs; }
 .btn-close { min-height: 0; padding: .5em; border-radius: var(--rp-r-item); }
 .btn:disabled, .btn.disabled { opacity: .5; }
 .btn-primary {
@@ -58,28 +58,28 @@ textarea.form-control { min-height: 72px; }
 .form-control:focus, .form-select:focus, .form-check-input:focus, .btn:focus-visible, .btn-check:focus-visible + .btn, .page-link:focus {
     outline: 0;
     border-color: var(--rp-ring);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--rp-ring) 50%, transparent);
+    box-shadow: 0 0 0 $rt-ring-width color-mix(in srgb, var(--rp-ring) 50%, transparent);
 }
 a:focus-visible, .dropdown-item:focus-visible, .nav-link:focus-visible, .mds-nav-pill:focus-visible {
     outline: 2px solid var(--rp-ring);
     outline-offset: 1px;
     box-shadow: none;
 }
-.form-control.is-invalid:focus, .form-select.is-invalid:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-form-invalid-border-color, #{$tak-error}) 20%, transparent); }
+.form-control.is-invalid:focus, .form-select.is-invalid:focus { box-shadow: 0 0 0 $rt-ring-width color-mix(in srgb, var(--bs-form-invalid-border-color, #{$tak-error}) 20%, transparent); }
 .form-label, label { font-size: .875rem; font-weight: 500; }
 .form-check-input { box-shadow: none; }
-.form-check-input[type="checkbox"] { border-radius: 4px; }
+.form-check-input[type="checkbox"] { border-radius: $rt-radius-xs; }
 .form-check-input[type="radio"] { border-radius: 50%; }
-.form-switch .form-check-input { border-radius: 999px; }
+.form-switch .form-check-input { border-radius: $rt-radius-full; }
 .input-group > .form-control, .input-group > .form-select, .input-group > .btn { height: 36px; }
 .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 
-// Cards: 14 px, 1 px hairline, no shadow, 24 px section padding.
+// Cards: 14 px, 1 px hairline, shadow-sm (the app's card; only the login card has none), 24 px section padding.
 .card {
     border: 1px solid var(--bs-border-color);
     border-radius: var(--rp-r-card);
-    box-shadow: none;
+    box-shadow: var(--rp-shadow-sm);
     --bs-card-spacer-y: 1.5rem;
     --bs-card-spacer-x: 1.5rem;
     --bs-card-cap-padding-y: 1rem;
@@ -187,7 +187,7 @@ thead th > .commands:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .modal.fade .modal-dialog, .modal-backdrop.fade, .modal.fade { transition: none; } }
 .offcanvas { border-radius: 0; }
 
-// Menus and popovers: 8 px panel with a hairline, 4 px padding, 6 px items with 8 12 padding.
+// Menus and popovers: 8 px panel with a hairline, 4 px padding, 6 px items with 8 px by 6 px padding (the app's px-2 py-1.5).
 .dropdown-menu, .popover, .popover-region-container, .tooltip-inner {
     border-radius: var(--rp-r-btn);
 }
@@ -198,9 +198,9 @@ thead th > .commands:empty { display: none; }
     min-width: 8rem;
     font-size: .875rem;
 }
-.dropdown-item { padding: 8px 12px; border-radius: var(--rp-r-item); font-size: .875rem; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.dropdown-item { padding: 6px 8px; border-radius: var(--rp-r-item); font-size: .875rem; font-weight: 400; text-transform: none; letter-spacing: 0; }
 .dropdown-divider { margin: 4px -4px; }
-.dropdown-header { padding: 8px 12px; text-transform: none; letter-spacing: 0; }
+.dropdown-header { padding: 6px 8px; font-size: .875rem; font-weight: 600; color: var(--bs-body-color); text-transform: none; letter-spacing: 0; }
 .popover, .popover-region-container { border: 1px solid var(--bs-border-color); box-shadow: var(--rp-shadow-md); }
 .popover-region-container { overflow: hidden; }
 .tooltip-inner { padding: 6px 12px; font-size: .75rem; }
@@ -216,7 +216,7 @@ thead th > .commands:empty { display: none; }
     letter-spacing: 0;
     border-radius: var(--rp-r-btn);
 }
-.badge.rounded-pill { border-radius: 999px; }
+.badge.rounded-pill { border-radius: $rt-radius-full; }
 
 // Alerts: 10 px, 1 px border, 16 12 padding.
 .alert {
@@ -241,8 +241,8 @@ thead th > .commands:empty { display: none; }
 .toast-header, .toast-body { background: transparent; border: 0; padding: 0; }
 
 // Progress bars: keep their colour, round, 8 px high.
-.progress, .progress-stacked { height: 8px; border-radius: 999px; overflow: hidden; }
-.progress-bar { border-radius: 999px; }
+.progress, .progress-stacked { height: 8px; border-radius: $rt-radius-full; overflow: hidden; }
+.progress-bar { border-radius: $rt-radius-full; }
 
 // Pagination and list items follow the button corners.
 .page-link { font-size: .875rem; }

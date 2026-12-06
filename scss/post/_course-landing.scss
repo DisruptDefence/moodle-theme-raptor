@@ -5,12 +5,12 @@
 .rp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; border: 1px solid var(--rp-slide-line); background: transparent; color: $tak-snow;
     border-radius: var(--rp-r-btn); padding: 0 16px; font-size: .875rem; font-weight: 500; text-transform: none; letter-spacing: 0;
     transition: color var(--rp-ease), background-color var(--rp-ease), border-color var(--rp-ease), box-shadow var(--rp-ease); }
-.rp-btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--rp-ring) 50%, transparent); }
+.rp-btn:focus-visible { outline: 0; box-shadow: 0 0 0 $rt-ring-width color-mix(in srgb, var(--rp-ring) 50%, transparent); }
 .rp-btn:hover { background: var(--rp-raise); color: $tak-snow; }
 // The primary action: Blue with Ink text (class name kept for the script).
 .rp-btn-gold, .rp-btn-gold:hover { background: $tak-blue-bright; border-color: $tak-blue-bright; color: var(--rp-btn-ink); text-decoration: none; }
 .rp-btn-gold:hover { background: $tak-blue-ring; border-color: $tak-blue-ring; }
-.rp-bar { height: 8px; border-radius: 999px; background: var(--rp-raise); overflow: hidden; }
+.rp-bar { height: 8px; border-radius: $rt-radius-full; background: var(--rp-raise); overflow: hidden; }
 .rp-bar > span { display: block; height: 100%; background: var(--rp-sig); transition: width .4s linear; }
 
 body.path-course-view.rp-tiles { #region-main .course-content, #collapsible-all, [data-for="course_sectionlist"] ~ .collapseexpand { display: none; } }
@@ -33,6 +33,6 @@ body.path-course-view.rp-tiles { #region-main .course-content, #collapsible-all,
     li a { color: var(--bs-body-color); text-decoration: none; }
     li a:hover { color: var(--bs-link-color); text-decoration: underline; } }
 .rp-num { width: 2.6rem; height: 2.6rem; border-radius: var(--rp-r-btn); display: grid; place-items: center; font-weight: 700; font-size: 1.15rem; background: var(--rp-band); color: $tak-snow; border: 1px solid var(--rp-band-border); border-bottom: 2px solid var(--rp-sig); }
-.rp-card-done .rp-num { background: $tak-success; color: #fff; border-color: $tak-success; }
+.rp-card-done .rp-num { background: $tak-success; color: $rt-white; border-color: $tak-success; }
 .rp-card-foot { display: flex; align-items: center; gap: .75rem; font-size: .85rem; color: var(--bs-secondary-color); .rp-bar { flex: 1; background: var(--rp-muted); } }
 

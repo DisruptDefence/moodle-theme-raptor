@@ -31,11 +31,11 @@ body.path-mod-page.rp-slides #page-header h1 { font-size: 1.15rem; }
     tbody tr:nth-child(odd) td { background: var(--rp-wash-faint); }
     .callout { background: var(--rp-raise); border: 0; border-left: 3px solid var(--rp-sig); border-radius: 0 var(--rp-r-btn) var(--rp-r-btn) 0; padding: .9em 1.1em; max-width: 68ch; strong { color: $tak-snow; } p { margin: .25em 0 0; } }
     img { max-height: 42vh; width: auto; max-width: 100%; border-radius: var(--rp-r-btn); align-self: center; }
-    a { color: #8EC5FF; }
+    a { color: $rt-dark-ring; }
     .rp-note { font-size: .72em; color: var(--rp-ash); margin-top: 1em; } }
 .rp-lead .rp-slide-in { h2, h3, h4 { font-size: 2.6em; max-width: 20ch; } section > p { font-size: 1.15em; } }
 .rp-nav { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; background: var(--rp-band); color: $tak-snow; border: 1px solid var(--rp-band-border); border-radius: var(--rp-r-card); padding: .6rem .75rem; }
-.rp-dots { display: flex; gap: .4rem; button { width: .65rem; height: .35rem; border-radius: 999px; border: 0; padding: 0; background: var(--rp-slide-line); transition: width var(--rp-ease); &.rp-on { width: 1.8rem; background: var(--rp-sig); } } }
+.rp-dots { display: flex; gap: .4rem; button { width: .65rem; height: .35rem; border-radius: $rt-radius-full; border: 0; padding: 0; background: var(--rp-slide-line); transition: width var(--rp-ease); &.rp-on { width: 1.8rem; background: var(--rp-sig); } } }
 .rp-count { color: var(--rp-ash); font-size: .85rem; }
 .rp-nav .rp-btn-gold {
     min-width: 10rem;  // Fixed width so button position doesn't shift when text changes
@@ -108,13 +108,13 @@ body.rp-present.rp-slides .rp-deck { height: auto !important; min-height: 0 !imp
     .gt-opt { display: flex; align-items: center; gap: .8em; width: 100%; min-height: 3rem; padding: .7em 1em; text-align: left; font: inherit; color: var(--rp-slide-text);
         background: var(--rp-wash); border: 1px solid var(--rp-slide-line); border-radius: var(--rp-r-btn); cursor: pointer;
         &:hover:not(:disabled) { border-color: var(--rp-sig); background: var(--rp-wash-faint); }
-        &:focus-visible { outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--rp-ring) 50%, transparent); }
+        &:focus-visible { outline: 0; box-shadow: 0 0 0 $rt-ring-width color-mix(in srgb, var(--rp-ring) 50%, transparent); }
         &:disabled { cursor: default; color: var(--rp-slide-text); opacity: 1; }
         &[aria-checked="true"] { border-color: var(--rp-sig); box-shadow: inset 3px 0 0 var(--rp-sig); }
         &.gt-is-right { border-color: var(--gt-ok); box-shadow: inset 3px 0 0 var(--gt-ok); }
         &.gt-is-wrong { border-color: var(--gt-bad); box-shadow: inset 3px 0 0 var(--gt-bad); }
         .gt-mark { flex: 0 0 1.15em; height: 1.15em; border: 2px solid var(--rp-slide-line); border-radius: 50%; position: relative; }
-        &[role="checkbox"] .gt-mark { border-radius: 4px; }
+        &[role="checkbox"] .gt-mark { border-radius: $rt-radius-xs; }
         &[aria-checked="true"] .gt-mark { border-color: var(--rp-sig); background: var(--rp-sig); }
         &.gt-is-right .gt-mark { border-color: var(--gt-ok); background: var(--gt-ok); }
         &.gt-is-wrong .gt-mark { border-color: var(--gt-bad); background: var(--gt-bad); }

@@ -5,14 +5,14 @@ html:not([data-bs-theme="dark"]) {
     body { background-color: $lt-paper; }
     #page-header h1, #page-header .page-header-headings h1 { color: $lt-head; }
     #page.drawers .main-inner { border-color: $lt-hairline; }
-    .card, .activity-item { box-shadow: none; }
-    .card, .modal-content, .dropdown-menu, .popover, .popover-region-container, .activity-item { background-color: #FFFFFF; border-color: $lt-hairline; }
-    .form-control, .form-select { background-color: #FFFFFF; border-color: $lt-field; color: $lt-text; }
+    .activity-item { box-shadow: none; }
+    .card, .modal-content, .dropdown-menu, .popover, .popover-region-container, .activity-item { background-color: $rt-white; border-color: $lt-hairline; }
+    .form-control, .form-select { background-color: $rt-white; border-color: $lt-field; color: $lt-text; }
     .form-control::placeholder { color: $lt-muted; }
-    .form-control:focus, .form-select:focus { border-color: $tak-blue; }
+    .form-control:focus, .form-select:focus { border-color: var(--rp-ring); }  // the app: the border switches to the ring colour on focus
     .text-muted, .dimmed_text, .govern-meta, .govern-training figure figcaption, .govern-training figure.placeholder, .govern-training .ui { color: $lt-muted !important; }
     .govern-training figure.placeholder { border-color: $lt-field; }
-    .bg-light, .bg-white { background-color: #FFFFFF !important; }
+    .bg-light, .bg-white { background-color: $rt-white !important; }
     .bg-body-tertiary, .bg-body-secondary { background-color: $lt-fog !important; }
     hr { border-color: $lt-hairline; opacity: 1; }
 
@@ -35,32 +35,32 @@ html:not([data-bs-theme="dark"]) {
         .icon, .popover-region-toggle, .usermenu .dropdown-toggle, .editmode-switch-form label, .btn-open, [data-toggler="drawers"], .navbar-toggler { color: $lt-head; }
         .usermenu .login a { color: $tak-blue-strong; }
         .divider { border-color: $lt-hairline-hi; }
-        .editmode-switch-form .form-check-input:not(:checked) { background-color: #FFFFFF; border-color: $lt-field; }
+        .editmode-switch-form .form-check-input:not(:checked) { background-color: $rt-white; border-color: $lt-field; }
         .dropdown-menu .icon, .popover-region-container .icon { color: inherit; }
     }
     .navbar .dropdown-toggle { color: $lt-head; }
     #page-footer { background-color: $lt-band !important; border-top: 1px solid $lt-hairline-hi; box-shadow: inset 0 2px 0 $lt-edge; color: $lt-text; a { color: $tak-blue-strong; } }
-    .navbar:not(.fixed-top) { background-color: #FFFFFF !important; }
+    .navbar:not(.fixed-top) { background-color: $rt-white !important; }
 
     // Buttons: Blue (the guide's light Blue) with white text; secondary = white with a steel outline.
     .btn-primary {
-        --bs-btn-color: #FFFFFF; --bs-btn-bg: #{$tak-blue}; --bs-btn-border-color: #{$tak-blue};
-        --bs-btn-hover-color: #FFFFFF; --bs-btn-hover-bg: #{$tak-blue-strong}; --bs-btn-hover-border-color: #{$tak-blue-strong};
-        --bs-btn-active-color: #FFFFFF; --bs-btn-active-bg: #{$tak-blue-strong}; --bs-btn-active-border-color: #{$tak-blue-strong};
-        --bs-btn-disabled-color: #FFFFFF; --bs-btn-disabled-bg: #{$tak-blue}; --bs-btn-disabled-border-color: #{$tak-blue};
+        --bs-btn-color: #{$rt-white}; --bs-btn-bg: #{$tak-blue}; --bs-btn-border-color: #{$tak-blue};
+        --bs-btn-hover-color: #{$rt-white}; --bs-btn-hover-bg: #{$tak-blue-strong}; --bs-btn-hover-border-color: #{$tak-blue-strong};
+        --bs-btn-active-color: #{$rt-white}; --bs-btn-active-bg: #{$tak-blue-strong}; --bs-btn-active-border-color: #{$tak-blue-strong};
+        --bs-btn-disabled-color: #{$rt-white}; --bs-btn-disabled-bg: #{$tak-blue}; --bs-btn-disabled-border-color: #{$tak-blue};
     }
     .btn-secondary, .btn-outline-secondary {
-        --bs-btn-color: #{$lt-head}; --bs-btn-bg: #FFFFFF; --bs-btn-border-color: #{$lt-field};
+        --bs-btn-color: #{$lt-head}; --bs-btn-bg: #{$rt-white}; --bs-btn-border-color: #{$lt-field};
         --bs-btn-hover-color: #{$lt-head}; --bs-btn-hover-bg: #{$lt-fog}; --bs-btn-hover-border-color: #{$lt-head};
         --bs-btn-active-color: #{$lt-head}; --bs-btn-active-bg: #{$lt-hairline}; --bs-btn-active-border-color: #{$lt-head};
     }
-    .btn-outline-primary { --bs-btn-color: #{$lt-link}; --bs-btn-border-color: #{$tak-blue}; --bs-btn-hover-bg: #{$tak-blue}; --bs-btn-hover-border-color: #{$tak-blue}; --bs-btn-hover-color: #FFFFFF; --bs-btn-active-bg: #{$tak-blue-strong}; }
+    .btn-outline-primary { --bs-btn-color: #{$lt-link}; --bs-btn-border-color: #{$tak-blue}; --bs-btn-hover-bg: #{$tak-blue}; --bs-btn-hover-border-color: #{$tak-blue}; --bs-btn-hover-color: #{$rt-white}; --bs-btn-active-bg: #{$tak-blue-strong}; }
     .btn-link { color: $lt-link; }
     .form-check-input:checked { background-color: $tak-blue-strong; border-color: $tak-blue-strong; }
     .form-check-input { border-color: $lt-field; }
-    .page-item.active .page-link { background-color: $tak-blue-strong; border-color: $tak-blue-strong; color: #FFFFFF; }
+    .page-item.active .page-link { background-color: $tak-blue-strong; border-color: $tak-blue-strong; color: $rt-white; }
     .dropdown-item.active, .dropdown-item:active { background-color: $lt-fog; color: $lt-head; }
-    .alert-info { color: $lt-text; background-color: #FFFFFF; border-color: $lt-hairline-hi; }
+    .alert-info { color: $lt-text; background-color: $rt-white; border-color: $lt-hairline-hi; }
 
     // Tables: Fog heads with a hairline; no dark fill.
     .generaltable thead th, .table thead th, table.flexible th.header { background: $lt-fog; color: $lt-text; border-bottom: 1px solid $lt-hairline-hi; }
@@ -68,33 +68,33 @@ html:not([data-bs-theme="dark"]) {
 
     // Side menu (course index, block drawers): Fog with a hairline edge; the open item is white with a Blue left edge.
     .drawer, .courseindex { border-color: $lt-hairline-hi; }
-    .courseindex .courseindex-item.pageitem, .courseindex-item.pageitem, .list-group-item.active { background-color: #FFFFFF; color: $lt-head; border: 1px solid $lt-hairline-hi; border-left: 3px solid $tak-blue; }
+    .courseindex .courseindex-item.pageitem, .courseindex-item.pageitem, .list-group-item.active { background-color: $rt-white; color: $lt-head; border: 1px solid $lt-hairline-hi; border-left: 3px solid $tak-blue; }
     .courseindex-item.pageitem *, .courseindex-item.pageitem a { color: $lt-head !important; }
-    .drawer .btn, .drawer-toggler .btn { background-color: #FFFFFF; color: $lt-head; border: 1px solid $lt-hairline-hi; &:hover { background-color: $lt-paper; } }
+    .drawer .btn, .drawer-toggler .btn { background-color: $rt-white; color: $lt-head; border: 1px solid $lt-hairline-hi; &:hover { background-color: $lt-paper; } }
 
     // Course landing hero, number tiles, slides and Present mode: light surfaces with a steel border and a Blue signal line. No dark blocks.
-    .rp-hero { color: $lt-head; background: #FFFFFF; border: 1px solid $lt-hairline-hi; border-left: 3px solid var(--rp-sig); .rp-hero-title { color: $lt-head; } }
+    .rp-hero { color: $lt-head; background: $rt-white; border: 1px solid $lt-hairline-hi; border-left: 3px solid var(--rp-sig); .rp-hero-title { color: $lt-head; } }
     .rp-stage { color: $lt-head; background: transparent; }  // Transparent to show topo through
-    .rp-nav { color: $lt-text; background: #FFFFFF; }
+    .rp-nav { color: $lt-text; background: $rt-white; }
     .rp-btn { color: $lt-head; &:hover { color: $lt-head; background: $lt-fog; } }
-    .rp-btn-gold, .rp-btn-gold:hover { color: #FFFFFF; background: $tak-blue; border-color: $tak-blue; }
+    .rp-btn-gold, .rp-btn-gold:hover { color: $rt-white; background: $tak-blue; border-color: $tak-blue; }
     .rp-btn-gold:hover { background: $tak-blue-strong; border-color: $tak-blue-strong; }
     .rp-slide-in { h2, h3, h4, dt { color: $lt-head; } a { color: $lt-link; }
         thead th { background: $lt-fog; color: $lt-text; border-bottom: 1px solid $lt-hairline-hi; }
         .callout strong { color: $lt-head; } }
     .rp-deck .rp-slide-in .callout strong { color: $lt-head !important; }
     .rp-deck .rp-slide-in .callout { background: $lt-fog !important; }
-    .rp-card { background: #FFFFFF; border-color: $lt-hairline; &:hover { border-color: $tak-blue; } }
+    .rp-card { background: $rt-white; border-color: $lt-hairline; &:hover { border-color: $tak-blue; } }
     .rp-card-foot .rp-bar { background: $lt-hairline; }
     .rp-num { background: $lt-fog; color: $lt-head; border: 1px solid $lt-hairline-hi; border-bottom: 2px solid var(--rp-sig); }
-    .rp-card-done .rp-num { background: $tak-success; color: #FFFFFF; border-color: $tak-success; }
+    .rp-card-done .rp-num { background: $tak-success; color: $rt-white; border-color: $tak-success; }
     .rp-hero, .rp-card { box-shadow: none; }
     .govern-training aside.callout { background: $lt-fog; }
-    .govern-marking { background: #FFFFFF; border-color: $lt-field; }
-    .alert-success { color: #1F5E26; } .alert-danger { color: #A3254F; }
+    .govern-marking { background: $rt-white; border-color: $lt-field; }
+    .alert-success { color: $rt-moodle-alert-ok; } .alert-danger { color: $rt-moodle-alert-bad; }
 
     input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active, textarea:-webkit-autofill, select:-webkit-autofill {
-        -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important; box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+        -webkit-box-shadow: 0 0 0 1000px $rt-white inset !important; box-shadow: 0 0 0 1000px $rt-white inset !important;
         -webkit-text-fill-color: #{$lt-text} !important; caret-color: #{$lt-text};
     }
 }
@@ -105,14 +105,14 @@ html:not([data-bs-theme="dark"]) {
 // Light top bar: the selected/hover nav pills ("Dashboard") get explicit colours, not only Moodle's --mds-* variables,
 // so they stay readable whatever the browser does with those variables.
 [data-bs-theme="light"] .navbar.fixed-top {
-    --mds-bg-nav-pill-hover: #DEE0E3;
-    --mds-bg-nav-pill-pressed: #D4D6DA;
-    --mds-bg-nav-pill-selected: #E9EAEC;
+    --mds-bg-nav-pill-hover: #{$rt-moodle-hover};
+    --mds-bg-nav-pill-pressed: #{$rt-moodle-hairline};
+    --mds-bg-nav-pill-selected: #{$rt-moodle-fog};
     .primary-navigation .mds-nav-pill,
-    .primary-navigation .navigation .nav-link { background-color: transparent; color: #1B1D21; }
+    .primary-navigation .navigation .nav-link { background-color: transparent; color: $rt-gunmetal; }
     .primary-navigation .mds-nav-pill:hover,
-    .primary-navigation .navigation .nav-link:hover { background-color: #DEE0E3 !important; color: #0D0E10 !important; }
+    .primary-navigation .navigation .nav-link:hover { background-color: $rt-moodle-hover !important; color: $rt-carbon !important; }
     .primary-navigation .mds-nav-pill--selected,
-    .primary-navigation .navigation .nav-link.active { background-color: #E9EAEC !important; color: #0D0E10 !important; }
-    .primary-navigation .mds-nav-pill__indicator { background-color: #286FE1; }
+    .primary-navigation .navigation .nav-link.active { background-color: $rt-moodle-fog !important; color: $rt-carbon !important; }
+    .primary-navigation .mds-nav-pill__indicator { background-color: $rt-aa-secondary; }
 }
