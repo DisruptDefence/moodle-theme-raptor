@@ -1,0 +1,44 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core/login_panel
+
+    RAPTOR / Cloud TAK left panel of the login page: logo, title, tagline and the Army
+    wordmarks (as CSS backgrounds, see scss/post.scss). Site auth instructions, when
+    configured, still replace the title and tagline.
+
+    Example context (json):
+    {
+        "leftinstructions": ""
+    }
+}}
+<div class="login-layout-left-content raptor-login-panel">
+    <img src="{{output.get_logo_url}}" class="raptor-login-logo mb-4" alt="RAPTOR Domestic Platform" width="192" height="192">
+    {{^leftinstructions}}
+        <h1 class="h2 mb-2">{{#str}}loginpaneltitle, theme_raptor{{/str}}</h1>
+        <p class="raptor-login-tagline mx-auto mb-0">{{#str}}loginpaneltagline, theme_raptor{{/str}}</p>
+    {{/leftinstructions}}
+    {{#leftinstructions}}
+        <div class="mx-auto text-start">
+            {{{leftinstructions}}}
+        </div>
+    {{/leftinstructions}}
+</div>
+<div class="raptor-login-wordmarks" aria-hidden="true">
+    <span class="raptor-wordmark-army"></span>
+    <span class="raptor-wordmark-motto"></span>
+</div>

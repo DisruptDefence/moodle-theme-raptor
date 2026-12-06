@@ -1,0 +1,973 @@
+// RAPTOR / Cloud TAK styles on top of Boost. Variables are in pre.scss.
+
+// Inter, served from the theme (no external font CDN).
+@font-face {
+    font-family: "Inter";
+    src: url([[font:theme_raptor|Inter-VariableFont.ttf]]) format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+// The design system has its own font variable; point it at Inter too.
+:root {
+    --mds-font-family-base: #{inspect($font-family-sans-serif)};
+}
+
+// Topo texture background on ALL pages (light and dark theme) - light grey, no blue tint
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url([[pix:theme_raptor|topo]]);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.035;  // Light grey topo texture on all pages
+    filter: grayscale(100%);  // Remove any color, keep it grey
+    z-index: -1;
+    pointer-events: none;
+}
+
+// RAPTOR brand (guide 0.3): Ink page, Navy bands with a 1 px steel edge, bright Blue only for buttons, links and focus.
+// No gold. Corners 0-4 px. Heavy capitals only on page titles, section labels and table heads (never buttons or menus).
+
+// Brand tokens as CSS variables; light values are the guide's fixed palette, dark values override below.
+:root {
+    --rp-band: #{$tak-navy};
+    --rp-band-fg: #{$tak-snow};
+    --rp-band-border: #{$tak-band-edge};
+    --rp-steel: #{$tak-border};
+    --rp-steel-strong: #6E7074;
+    --rp-accent: #036FD6;
+    --rp-ring: #{$tak-ring};
+    --rp-card: #FFFFFF;
+    --rp-muted: #{$tak-mist};
+    // Slides, hero, present mode: Navy surfaces in light, Carbon / Black in dark (values below).
+    --rp-raise: #{$tak-slate-800};
+    --rp-ash: #90A1B9;
+    --rp-slide-text: #e2e8f0;
+    --rp-slide-line: #62748E;
+    --rp-slide-steel: #{$tak-steel};
+    --rp-wash: rgba(248, 250, 252, .05);
+    --rp-wash-faint: rgba(248, 250, 252, .04);
+    --rp-sig: #{$tak-platform-blue};
+    --rp-present-bg: #{$tak-ink};
+    --rp-login-left: #{$tak-ink};
+    --rp-btn-ink: #{$tak-ink};
+}
+[data-bs-theme="dark"] {
+    --rp-band: #{$rp-carbon};
+    --rp-band-fg: #{$rp-frost};
+    --rp-band-border: #{$rp-steel-hi};
+    --rp-steel: #{$rp-steel};
+    --rp-steel-strong: #7D7F81;
+    --rp-accent: #{$rp-sig};
+    --rp-ring: #{$tak-blue-ring};
+    --rp-card: #{$rp-carbon};
+    --rp-muted: #{$rp-graphite};
+    --rp-raise: #{$rp-graphite};
+    --rp-ash: #{$rp-ash};
+    --rp-slide-text: #E4E4E7;
+    --rp-slide-line: #{$rp-field};
+    --rp-slide-steel: #{$rp-steel-hi};
+    --rp-wash: rgba(244, 244, 245, .05);
+    --rp-wash-faint: rgba(244, 244, 245, .04);
+    --rp-sig: #{$rp-sig};
+    --rp-present-bg: #{$rp-black};
+    --rp-login-left: #{$rp-black};
+    --rp-btn-ink: #{$rp-black};
+
+    --bs-body-bg: #{$rp-black};
+    --bs-body-bg-rgb: 6, 6, 7;
+    --bs-body-color: #{$rp-frost};
+    --bs-body-color-rgb: 244, 244, 245;
+    --bs-emphasis-color: #{$rp-frost};
+    --bs-emphasis-color-rgb: 244, 244, 245;
+    --bs-secondary-color: #{$rp-ash};
+    --bs-secondary-color-rgb: 163, 166, 173;
+    --bs-tertiary-color: #{$rp-ash};
+    --bs-tertiary-color-rgb: 163, 166, 173;
+    --bs-secondary-bg: #{$rp-graphite};
+    --bs-secondary-bg-rgb: 20, 21, 24;
+    --bs-tertiary-bg: #{$rp-carbon};
+    --bs-tertiary-bg-rgb: 13, 14, 16;
+    --bs-border-color: #{$rp-steel};
+    --bs-border-color-translucent: #{$rp-steel};
+    --bs-link-color: #{$tak-blue-bright};
+    --bs-link-color-rgb: 59, 130, 246;
+    --bs-link-hover-color: #{$tak-blue-ring};
+    --bs-link-hover-color-rgb: 142, 197, 255;
+    --bs-heading-color: #{$rp-frost};
+    --bs-code-color: #{$rp-frost};
+    --bs-card-bg: #{$rp-carbon};
+    --bs-card-cap-bg: #{$rp-graphite};
+    --bs-dropdown-bg: #{$rp-carbon};
+    --bs-dropdown-link-hover-bg: #{$rp-graphite};
+    --bs-dropdown-border-color: #{$rp-steel};
+    --bs-modal-bg: #{$rp-carbon};
+    --bs-modal-border-color: #{$rp-steel};
+    --bs-popover-bg: #{$rp-carbon};
+    --bs-list-group-bg: #{$rp-carbon};
+    --bs-list-group-border-color: #{$rp-steel};
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(244, 244, 245, .04);
+    --bs-form-control-bg: #{$rp-gunmetal};
+    --bs-white: #{$rp-carbon};
+    --bs-gray-100: #{$rp-carbon};
+    --bs-gray-200: #{$rp-graphite};
+    --bs-gray-300: #{$rp-steel};
+    --bs-focus-ring-color: rgba(142, 197, 255, .5);
+    --mds-focus-default: #{$tak-blue-ring};
+    // Active rows: Boost paints them with $primary (Navy); in dark they are Graphite, or Blue strong where a fill is a control.
+    --bs-dropdown-link-active-bg: #{$rp-graphite};
+    --bs-dropdown-link-active-color: #{$rp-frost};
+    --bs-list-group-active-bg: #{$rp-graphite};
+    --bs-list-group-active-color: #{$rp-frost};
+    --bs-list-group-active-border-color: #{$rp-steel-hi};
+    --bs-nav-pills-link-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-border-color: #{$tak-blue-strong};
+    --bs-pagination-bg: #{$rp-carbon};
+    --bs-pagination-border-color: #{$rp-steel};
+    --bs-pagination-hover-bg: #{$rp-graphite};
+    --bs-pagination-disabled-bg: #{$rp-carbon};
+    color-scheme: dark;
+}
+
+body { font-family: $font-family-sans-serif; }
+.card, .modal-content, .dropdown-menu, .popover, .list-group-item, .alert { border-radius: 4px; }
+.btn, .form-control, .form-select, .badge, .page-link { border-radius: 2px; }
+.badge { text-transform: uppercase; letter-spacing: .1em; font-size: .7rem; font-weight: 600; }
+.card, .modal-content, .dropdown-menu, .popover { border-color: var(--bs-border-color); }
+[data-bs-theme="dark"] .card, [data-bs-theme="dark"] .modal-content, [data-bs-theme="dark"] .dropdown-menu,
+[data-bs-theme="dark"] .popover { background-color: $rp-carbon; }
+.form-control, .form-select { border-color: $tak-input; }
+[data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { border-color: $rp-field; background-color: $rp-gunmetal; color: $rp-frost; }
+[data-bs-theme="dark"] .form-control::placeholder { color: $rp-ash; }
+[data-bs-theme="dark"] .generaltable thead th, [data-bs-theme="dark"] .table thead th, [data-bs-theme="dark"] table.flexible th.header { background: $rp-graphite; } // steel label on Graphite: 4.5:1+
+
+// Page title and table heads: heavy capitals (guide: page title 800 +.08em; small label 600 +.14em).
+#page-header .page-header-headings h1,
+body:not(.pagelayout-login) #page-header h1 { text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+.generaltable thead th, .table thead th, table.flexible th.header {
+    text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 600;
+    color: var(--rp-steel-strong); border-bottom: 1px solid var(--bs-border-color); background: var(--rp-muted);
+}
+
+// Top bar: Navy in light, Carbon in dark, with a 1 px steel edge.
+.navbar.fixed-top {
+    background-color: var(--rp-band) !important;
+    border-bottom: 1px solid var(--rp-band-border);
+    color: $tak-snow;
+    --#{$prefix}navbar-color: #{$tak-snow};
+    --#{$prefix}navbar-hover-color: #{$white};
+    --#{$prefix}navbar-active-color: #{$white};
+    --#{$prefix}nav-link-color: #{$tak-snow};
+    --#{$prefix}nav-link-hover-color: #{$white};
+
+    .navbar-brand .logo {
+        max-height: 40px;
+        width: auto;
+    }
+    .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
+    // Moodle 5.3's design-system components read --mds-* variables; light values for the Navy bar.
+    --mds-text-default: #{$tak-snow};
+    --mds-text-subtle: #{rgba($tak-snow, .85)};
+    --mds-text-muted: #{rgba($tak-snow, .7)};
+    --mds-bg-nav-pill-hover: #{rgba($white, .1)};
+    --mds-bg-nav-pill-pressed: #{rgba($white, .2)};
+    --mds-bg-nav-pill-selected: #{rgba($white, .16)};
+    --mds-focus-default: #{$tak-blue-ring};
+
+    .primary-navigation .navigation .nav-link,
+    .primary-navigation .mds-nav-pill {
+        color: rgba($tak-snow, .85);
+        border-radius: 2px;
+        &:hover,
+        &:focus {
+            color: $white;
+        }
+        &.active,
+        &.mds-nav-pill--selected {
+            color: $white;
+        }
+    }
+    .icon,
+    .popover-region-toggle,
+    .usermenu .dropdown-toggle,
+    .usermenu .login a,
+    .editmode-switch-form label,
+    .btn-open {
+        color: $tak-snow;
+    }
+    .usermenu .login a {
+        color: $white;
+        text-decoration: underline;
+    }
+    .divider {
+        border-color: rgba($white, .25);
+    }
+    .editmode-switch-form .form-check-input:not(:checked) {
+        background-color: rgba($white, .15);
+        border-color: rgba($white, .5);
+    }
+    .editmode-switch-form .form-check-input:checked {
+        background-color: $tak-blue-strong;
+        border-color: $tak-blue-strong;
+    }
+    // Dropdowns opened from the bar follow the page colours (card surface).
+    .dropdown-menu,
+    .popover-region-container {
+        color: var(--bs-body-color);
+        --mds-text-default: var(--bs-body-color);
+        --mds-text-subtle: var(--bs-secondary-color);
+        --mds-text-muted: var(--bs-secondary-color);
+        .icon {
+            color: inherit;
+        }
+    }
+}
+.navbar .dropdown-toggle { color: $tak-snow; }
+
+// Buttons: Navy primary in light; Blue with Ink text in dark. Focus ring at full strength.
+.btn-primary {
+    --#{$prefix}btn-hover-bg: #{lighten($tak-navy, 10%)};
+    --#{$prefix}btn-hover-border-color: #{lighten($tak-navy, 10%)};
+}
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+a:focus-visible {
+    outline: 2px solid var(--rp-ring);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+.form-control:focus, .form-select:focus { border-color: var(--rp-ring); }
+
+#page.drawers .main-inner {
+    border-radius: 4px;
+}
+.text-muted,
+.dimmed_text {
+    color: $tak-slate !important;
+}
+
+.alert-success { color: darken($tak-success, 15%); background-color: $tak-success-bg; border-color: rgba($tak-success, .35); }
+.alert-warning { color: $tak-warning;              background-color: $tak-warning-bg; border-color: rgba($tak-warning, .25); }
+.alert-danger  { color: $tak-error;                background-color: $tak-error-bg;   border-color: rgba($tak-error, .35); }
+
+// Footer: Navy band in light, Carbon in dark, with a steel edge.
+#page-footer {
+    background-color: var(--rp-band) !important;
+    border-top: 1px solid var(--rp-band-border);
+    color: $tak-snow;
+    a { color: $white; }
+}
+
+// Login page.
+// Boost adds a stock photo (and its "AI-generated image" credit) to the left panel from its own
+// callback; the selector below matches Boost's so this wins. Left panel: Ink with the guide's topo
+// texture at low opacity (no text sits on a bright line: opacity .10, and the logo sits on Ink directly).
+body.pagelayout-login #page .login-layout-left {
+    background-color: var(--rp-login-left);
+    background-image: none !important;
+    position: relative;
+    isolation: isolate;
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url([[pix:theme_raptor|topo]]) center / cover no-repeat;
+        opacity: .22;
+        // Fade the lines out to nothing before every edge (top, bottom, left and the divider on the right): strongest around the logo and title.
+        -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 45%, #000 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.15) 80%, transparent 100%);
+        mask-image: radial-gradient(ellipse 46% 48% at 50% 45%, #000 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.15) 80%, transparent 100%);
+    }
+    &::after {
+        display: none !important;
+    }
+}
+// Right panel: Ink page in dark (Boost paints it flat grey), plain white in light.
+[data-bs-theme="dark"] body.pagelayout-login #page,
+[data-bs-theme="dark"] .pagelayout-login #page { background-color: $rp-black; }
+[data-bs-theme="dark"] .pagelayout-login .login-layout-right { background-color: $rp-black; }
+[data-bs-theme="dark"] .pagelayout-login .login-container {
+    background-color: $rp-carbon;
+    border: 1px solid $rp-steel;
+    border-radius: 4px;
+    padding: 1.5rem;
+}
+[data-bs-theme="dark"] .pagelayout-login .login-form .login-input-wrapper .form-control,
+[data-bs-theme="dark"] .pagelayout-login .login-form .login-input-wrapper .form-control:hover,
+[data-bs-theme="dark"] .pagelayout-login .login-form .login-input-wrapper .form-control:focus { background-color: $rp-gunmetal; }
+.pagelayout-login {
+    .login-layout-left {
+        flex-direction: column;
+        justify-content: space-between;
+        color: $tak-snow;
+    }
+    // Logo above the form on phones and small tablets, where Boost hides the left panel.
+    // The round badge needs no frame; clear space = 1/8 of its width.
+    #logoimage {
+        width: 192px;
+        height: 192px;
+        max-height: none;
+        margin: 24px auto;
+        display: block;
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+    }
+    .raptor-login-panel {
+        margin: auto 0;
+        color: $tak-snow;
+        background: transparent;
+        h1 {
+            color: $white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+    }
+    .raptor-login-logo {
+        width: 224px;
+        height: 224px;
+        max-width: none;
+        padding: 0;
+        margin: 28px auto 1.5rem !important;
+        display: block;
+    }
+    .raptor-login-tagline {
+        color: $rp-ash;
+        max-width: 380px;
+    }
+    .raptor-login-wordmarks {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        width: 100%;
+        padding-top: 2rem;
+        opacity: .55;
+        span {
+            display: block;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+    }
+    .raptor-wordmark-army {
+        max-width: 520px;
+        height: 74px;
+        background-image: url([[pix:theme_raptor|footer-l]]);
+    }
+    // The tagline image ("Strong. Proud. Ready.") sits under the login card on the right (below), not in the left panel.
+    .raptor-wordmark-motto { display: none; }
+    .login-container .btn-primary {
+        width: 100%;
+    }
+}
+
+
+// GOVERN² training content (pages built by local_governtraining).
+// Classification markings hidden per user request 2026-12-06
+.govern-marking {
+    display: none;
+}
+// Hide empty section 0 (General) in GOVERN² training courses
+.format-topics .section.main#section-0:not(:has(.activity)) {
+    display: none;
+}
+.govern-training {
+    max-width: 52rem;
+    line-height: 1.6;
+    .govern-marking:last-child {
+        margin: 1.5rem 0 .5rem;
+    }
+    h2 {
+        font-size: 1.25rem;
+        margin-top: 1.75rem;
+    }
+    aside.callout {
+        border-left: 4px solid $tak-blue;
+        background: var(--rp-muted);
+        padding: .6rem .9rem;
+        margin: 1rem 0;
+        border-radius: 0 2px 2px 0;
+        > strong:first-child {
+            display: block;
+            margin-bottom: .25rem;
+        }
+    }
+    aside.callout-warning,
+    aside.callout-caution {
+        border-color: $tak-warning;
+        background: $tak-warning-bg;
+    }
+    aside.callout-security {
+        border-color: $tak-error;
+        background: $tak-error-bg;
+    }
+    aside.callout-tip {
+        border-color: $tak-success;
+        background: $tak-success-bg;
+    }
+    figure {
+        margin: 1rem 0;
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--bs-border-color);
+            border-radius: $border-radius;
+        }
+        figcaption {
+            font-size: .85rem;
+            color: $tak-slate;
+            margin-top: .25rem;
+        }
+    }
+    figure.placeholder {
+        border: 2px dashed $tak-ring;
+        padding: 1.5rem;
+        text-align: center;
+        color: $tak-slate;
+    }
+    ol.steps li {
+        margin: .5rem 0;
+    }
+    .ui {
+        font-family: $font-family-monospace;
+        font-size: .85em;
+        color: $tak-slate;
+    }
+}
+.govern-meta {
+    color: $tak-slate;
+    font-size: .9rem;
+}
+
+// Colour modes: Boost's dark mode follows the guide ("black not blue": Black page, Carbon cards, bright Blue only for buttons, links, focus).
+[data-bs-theme="dark"] {
+    .btn-primary {
+        --bs-btn-color: #{$rp-black};
+        --bs-btn-bg: #{$tak-blue-bright};
+        --bs-btn-border-color: #{$tak-blue-bright};
+        --bs-btn-hover-color: #{$rp-black};
+        --bs-btn-hover-bg: #{$tak-blue-ring};
+        --bs-btn-hover-border-color: #{$tak-blue-ring};
+        --bs-btn-active-color: #{$rp-black};
+        --bs-btn-active-bg: #{$tak-blue-ring};
+        --bs-btn-disabled-color: #{$rp-black};
+        --bs-btn-disabled-bg: #{$tak-blue-bright};
+        background-color: $tak-blue-bright;
+        border-color: $tak-blue-bright;
+        color: $rp-black;
+    }
+    .btn-secondary, .btn-outline-secondary { --bs-btn-color: #{$rp-frost}; --bs-btn-border-color: #{$rp-field}; --bs-btn-hover-bg: #{$rp-graphite}; --bs-btn-hover-color: #{$rp-frost}; --bs-btn-hover-border-color: #{$rp-field}; --bs-btn-bg: transparent; }
+    .text-muted,
+    .login-layout .text-secondary { color: $rp-ash !important; }
+    .alert-success { color: #67BB6B; background-color: #152A16; border-color: #308438; }
+    .alert-warning { color: #F4BF3F; background-color: #362607; border-color: #F4BF3F; }
+    .alert-danger  { color: #F57597; background-color: #38191E; border-color: #F57597; }
+    .alert-info    { color: $rp-frost; background-color: $rp-graphite; border-color: $rp-steel; }
+    .bg-light, .bg-white { background-color: $rp-carbon !important; }
+    .bg-body-tertiary, .bg-body-secondary { background-color: $rp-graphite !important; }
+    .list-group-item.active, .courseindex .courseindex-item.pageitem, .courseindex-item.pageitem { background-color: $rp-graphite; color: $rp-frost; border-color: $rp-steel-hi; }
+    .navbar.fixed-top [data-toggler="drawers"], .navbar.fixed-top [data-toggler="drawers"] .icon, .navbar.fixed-top .navbar-toggler { color: $rp-frost; }
+    .navbar.fixed-top .navbar-toggler-icon { filter: none; }
+    .dropdown-item.active, .dropdown-item:active { background-color: $rp-graphite; color: $rp-frost; }
+    .activity-item { background-color: $rp-carbon; border-color: $rp-steel; }
+    .form-check-input:checked { background-color: $tak-blue-strong; border-color: $tak-blue-strong; }
+    .navbar:not(.fixed-top) { background-color: $rp-carbon !important; }
+    // Dark theme: no blue tint, just pure black to show grey topo
+    #page, #page.drawers, body { background-color: $rp-black; }
+    // All content regions transparent to show topo on dashboard and course pages
+    #page-content, #region-main-box, #region-main, .block-region { background-color: transparent; }
+    // Drawers with light grey borders (no blue tint)
+    .drawer, .drawer-primary, .drawer-right, .courseindex {
+        background-color: rgba(13, 14, 16, 0.95);  // $rp-carbon with slight transparency to show topo
+        border: 1px solid $rp-steel;  // Neutral grey border
+        border-radius: 4px;
+    }
+    .drawer, #page.drawers .main-inner { border-color: $rp-steel; }
+    #page.drawers .main-inner {
+        background-color: rgba(13, 14, 16, 0.95);
+        border: 1px solid $rp-steel;
+    }
+    #page.drawers { gap: 12px; }
+    #page.drawers .drawer { margin-right: 0; margin-left: -6px; }  // Move left drawer 6px to the left
+    .govern-training aside.callout-warning, .govern-training aside.callout-caution { background: #362607; border-color: #F4BF3F; }
+    .govern-training aside.callout-security { background: #38191E; border-color: #F57597; }
+    .govern-training aside.callout-tip { background: #152A16; border-color: #67BB6B; }
+}
+
+// ── Course landing tiles and lesson slides (javascript/raptor.js) ──────────────
+// Slides and hero: Navy in light, Carbon on Black in dark, 1 px steel edge; accents are near-white text and a Domestic platform line.
+@view-transition { navigation: auto; }
+.rp-off, .rp-link[hidden] { display: none !important; }
+.rp-link { background: none; border: 0; color: var(--bs-link-color); text-decoration: underline; padding: .25rem 0; display: block; margin-left: auto; }
+.rp-btn { border: 1px solid var(--rp-slide-line); background: transparent; color: $tak-snow; border-radius: 2px; padding: .5rem 1rem; font-weight: 600; }
+.rp-btn:hover { background: var(--rp-raise); color: $tak-snow; }
+// The primary action: Blue with Ink text (class name kept for the script).
+.rp-btn-gold, .rp-btn-gold:hover { background: $tak-blue-bright; border-color: $tak-blue-bright; color: var(--rp-btn-ink); text-decoration: none; }
+.rp-btn-gold:hover { background: $tak-blue-ring; border-color: $tak-blue-ring; }
+.rp-bar { height: 4px; border-radius: 0; background: var(--rp-raise); overflow: hidden; }
+.rp-bar > span { display: block; height: 100%; background: var(--rp-sig); transition: width .4s linear; }
+
+body.path-course-view.rp-tiles { #region-main .course-content, #collapsible-all, [data-for="course_sectionlist"] ~ .collapseexpand { display: none; } }
+.rp-hero { position: relative; border-radius: 4px; padding: 2.5rem; margin-bottom: 1.5rem; color: $tak-snow;
+    background: var(--rp-band); border: 1px solid var(--rp-band-border);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    .rp-hero-title { color: $tak-snow; font-size: 2rem; font-weight: 800; max-width: 30ch; letter-spacing: .02em; }
+    .rp-bar { max-width: 28rem; margin: 1.25rem 0 .4rem; }
+    .rp-hero-meta { color: var(--rp-ash); }
+    .rp-btn { display: inline-block; font-size: 1rem; padding: .7rem 1.4rem; }
+    .rp-hero-next { margin-left: .9rem; color: var(--rp-ash); } }
+.rp-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.rp-card { display: flex; flex-direction: column; border: 1px solid var(--bs-border-color); border-radius: 4px; padding: 1.25rem;
+    background: var(--rp-card); transition: border-color .12s linear;
+    &:hover { border-color: var(--rp-accent); }
+    h3 { font-size: 1.1rem; font-weight: 700; margin: .75rem 0; }
+    ul { list-style: none; padding: 0; margin: 0 0 1rem; flex: 1; }
+    li { padding: .2rem 0 .2rem 1.4rem; position: relative; }
+    li::before { content: "○"; position: absolute; left: 0; color: var(--rp-steel-strong); }
+    li.rp-done::before { content: "●"; color: var(--bs-success, #{$tak-success}); }
+    li a { color: var(--bs-body-color); text-decoration: none; }
+    li a:hover { color: var(--bs-link-color); text-decoration: underline; } }
+.rp-num { width: 2.6rem; height: 2.6rem; border-radius: 2px; display: grid; place-items: center; font-weight: 800; font-size: 1.15rem; background: var(--rp-band); color: $tak-snow; border: 1px solid var(--rp-band-border); border-bottom: 2px solid var(--rp-sig); }
+.rp-card-done .rp-num { background: $tak-success; color: #fff; border-color: $tak-success; }
+.rp-card-foot { display: flex; align-items: center; gap: .75rem; font-size: .85rem; color: var(--bs-secondary-color); .rp-bar { flex: 1; background: var(--rp-muted); } }
+
+body.path-mod-page.rp-slides { .rp-source, .activity-header, .modified { display: none !important; } }
+body.path-mod-page.rp-slides { .stickyfooter, #sticky-footer, .activity-navigation { display: none !important; } }
+body.path-mod-page.rp-slides #page-header h1 { font-size: 1.15rem; }
+.rp-deck { display: flex; flex-direction: column; justify-content: center; gap: .5rem; outline: none; max-width: none; animation: rp-fade .18s linear;
+    > .govern-marking { margin: 0; } }
+.rp-stage { position: relative; overflow: hidden; border-radius: 4px; flex: 1 1 auto; min-height: 260px; max-height: 820px; color: $tak-snow;
+    background: transparent; border: 1px solid var(--rp-band-border); }  // Transparent to show topo through
+.rp-slide { position: absolute; inset: 0; display: flex; opacity: 0; transform: translateX(3%); pointer-events: none;
+    transition: opacity .2s linear, transform .2s linear;
+    &::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--rp-sig); }
+    &.rp-before { transform: translateX(-3%); }
+    &.rp-on { opacity: 1; transform: none; pointer-events: auto; } }
+.rp-slide-in { flex: 1; overflow: auto; padding: 2.4rem 4rem; display: flex; flex-direction: column; font-size: clamp(1rem, 1.35vw, 1.3rem);
+    > * { flex: 0 0 auto; }
+    > .rp-kicker { margin-top: auto; text-transform: uppercase; letter-spacing: .14em; font-size: .72em; font-weight: 600; color: var(--rp-ash); }
+    > :last-child { margin-bottom: auto; }
+    h2, h3, h4 { color: $tak-snow; font-size: 2.1em; font-weight: 750; letter-spacing: -.01em; margin-bottom: .8em; }
+    p, li, dd, td, th { color: var(--rp-slide-text); line-height: 1.55; }
+    section > p, section > ul, section > ol { max-width: 62ch; }
+    ul { list-style: none; padding-left: 0; }
+    ul > li { position: relative; padding: .55em .9em .55em 2.2em; margin-bottom: .5em; background: var(--rp-wash); border-radius: 2px; }
+    ul > li::before { content: ""; position: absolute; left: .9em; top: 1.15em; width: .5em; height: .5em; border-radius: 0; background: var(--rp-sig); }
+    dl { display: grid; gap: .7em; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); font-size: .86em; }
+    dt { color: $tak-snow; font-size: 1.1em; margin-bottom: .25em; text-transform: uppercase; letter-spacing: .08em; }
+    dd { margin: 0; }
+    dl > dt { grid-column: auto; }
+    .rp-pair { padding: .85em 1em; background: var(--rp-wash); border: 1px solid var(--rp-slide-steel); border-radius: 2px; }
+    table { --bs-table-bg: transparent; --bs-table-color: var(--rp-slide-text); border-color: var(--rp-slide-steel); font-size: .88em; }
+    thead th { color: var(--rp-ash); background: var(--rp-present-bg); border-bottom: 1px solid var(--rp-slide-steel); }
+    tbody tr:nth-child(odd) td { background: var(--rp-wash-faint); }
+    .callout { background: var(--rp-raise); border: 0; border-left: 3px solid var(--rp-sig); border-radius: 2px; padding: .9em 1.1em; max-width: 68ch; strong { color: $tak-snow; } p { margin: .25em 0 0; } }
+    img { max-height: 42vh; width: auto; max-width: 100%; border-radius: 2px; align-self: center; }
+    a { color: #8EC5FF; }
+    .rp-note { font-size: .72em; color: var(--rp-ash); margin-top: 1em; } }
+.rp-lead .rp-slide-in { h2, h3, h4 { font-size: 2.6em; max-width: 20ch; } section > p { font-size: 1.15em; } }
+.rp-nav { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; background: var(--rp-band); color: $tak-snow; border: 1px solid var(--rp-band-border); border-radius: 4px; padding: .6rem .75rem; }
+.rp-dots { display: flex; gap: .4rem; button { width: .65rem; height: .35rem; border-radius: 0; border: 0; padding: 0; background: var(--rp-slide-line); transition: width .15s linear; &.rp-on { width: 1.8rem; background: var(--rp-sig); } } }
+.rp-count { color: var(--rp-ash); font-size: .85rem; }
+.rp-nav .rp-btn-gold {
+    min-width: 10rem;  // Fixed width so button position doesn't shift when text changes
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+.rp-tools { margin-left: auto; display: flex; gap: .5rem; }
+.rp-progress { height: 4px; }
+body.rp-present { overflow: hidden;
+    .rp-deck { position: fixed; height: auto; justify-content: flex-start; inset: 0; z-index: 2000; padding: .75rem; background: transparent; }  // Transparent to show topo
+    .rp-stage { flex: 1; height: auto; min-height: 0; max-height: none; }
+    .rp-slide-in { font-size: clamp(1.05rem, 1.55vw, 1.65rem); padding: 3rem 6vw; } }
+@media (max-width: 700px) { .rp-slide-in { padding: 1.4rem 1.2rem; } .rp-hero { padding: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .rp-slide, .rp-card, .rp-bar > span { transition: none; } }
+@media print { .rp-deck { display: none !important; } body.path-mod-page.rp-slides .rp-source { display: block !important; } }
+.rp-deck .rp-slide-in .callout { background: var(--rp-raise) !important; border: 0 !important; border-left: 3px solid var(--rp-sig) !important; color: var(--rp-slide-text) !important;
+    p { color: var(--rp-slide-text) !important; } strong { color: $tak-snow !important; } }
+.rp-deck { scroll-margin-top: 70px; }
+.rp-landing a.rp-btn, .rp-landing .rp-card li a:not(:hover) { text-decoration: none !important; }
+
+// Browser autofill paints its own (olive/yellow) background over fields, worst in dark mode: keep the field colour.
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #f8fafc) inset !important;
+    box-shadow: 0 0 0 1000px var(--bs-tertiary-bg, #f8fafc) inset !important;
+    -webkit-text-fill-color: var(--bs-body-color, #0f172b) !important;
+    caret-color: var(--bs-body-color, #0f172b);
+    transition: background-color 600000s 0s;
+}
+
+// Login page light/dark switch (top right, same sharp look as the rest).
+.rp-login-mode {
+    position: fixed; top: 10px; right: 12px; z-index: 2100;
+    width: 34px; height: 34px; display: grid; place-items: center; padding: 0; cursor: pointer;
+    border-radius: 4px; border: 1px solid var(--rp-steel, #6e7074);
+    background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #0f172b);
+    svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover { border-color: currentColor; }
+    &:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+}
+
+// ── LIGHT theme (2026-12-05, "calm and crisp"): sharp like dark, but not stark ─────────────────────────
+// Owner: "too much contrast with the black". Light has NO near-black areas except the login brand panel: bands, side menu, table heads,
+// hero and slides are light neutral greys or white with 1 px hairlines and a thin darker accent line on one edge. Carbon / Gunmetal only for
+// small elements (badges, the classification pill, the active-tab indicator). Text #1B1D21, headings #0D0E10, muted #5B5F66. Scoped to light: dark is untouched.
+$lt-paper:     #F6F6F7;   // page
+$lt-band:      #E4E6E9;   // top bar, footer
+$lt-fog:       #E9EAEC;   // side menu, muted fills, table heads, hover
+$lt-hairline:  #D4D6DA;   // borders on White and Paper
+$lt-hairline-hi: #C7CACF; // band edges, stronger separators
+$lt-edge:      #3A3E45;   // 2 px accent line on one edge of a band (Steel high)
+$lt-field:     #767A82;   // field outline (4.3:1 on White)
+$lt-text:      #1B1D21;   // body text
+$lt-head:      #0D0E10;   // headings
+$lt-muted:     #5B5F66;   // helper text
+$lt-link:      #2064D4;   // link text (4.5:1 and more on Paper and Fog)
+html:not([data-bs-theme="dark"]) {
+    --rp-steel: #{$lt-hairline};
+    --rp-steel-strong: #{$lt-field};
+    --rp-accent: #{$tak-blue};
+    --rp-card: #FFFFFF;
+    --rp-muted: #{$lt-fog};
+    // Bands, hero, slides: light surfaces. Present mode: Paper.
+    --rp-band: #{$lt-band};
+    --rp-band-fg: #{$lt-head};
+    --rp-band-border: #{$lt-hairline-hi};
+    --rp-raise: #{$lt-fog};
+    --rp-ash: #{$lt-muted};
+    --rp-slide-text: #{$lt-text};
+    --rp-slide-line: #{$lt-field};
+    --rp-slide-steel: #{$lt-hairline};
+    --rp-wash: rgba(13, 14, 16, .04);
+    --rp-wash-faint: rgba(13, 14, 16, .03);
+    --rp-sig: #{$tak-blue};
+    --rp-present-bg: #{$lt-paper};
+    --rp-login-left: #{$rp-black};
+    --rp-btn-ink: #FFFFFF;
+
+    --bs-body-bg: #{$lt-paper};
+    --bs-body-bg-rgb: 246, 246, 247;
+    --bs-body-color: #{$lt-text};
+    --bs-body-color-rgb: 27, 29, 33;
+    --bs-emphasis-color: #{$lt-head};
+    --bs-emphasis-color-rgb: 13, 14, 16;
+    --bs-secondary-color: #{$lt-muted};
+    --bs-secondary-color-rgb: 91, 95, 102;
+    --bs-tertiary-color: #{$lt-muted};
+    --bs-tertiary-color-rgb: 91, 95, 102;
+    --bs-secondary-bg: #{$lt-fog};
+    --bs-secondary-bg-rgb: 233, 234, 236;
+    --bs-tertiary-bg: #{$lt-paper};
+    --bs-tertiary-bg-rgb: 246, 246, 247;
+    --bs-border-color: #{$lt-hairline};
+    --bs-border-color-translucent: #{$lt-hairline};
+    --bs-link-color: #{$lt-link};
+    --bs-link-color-rgb: 32, 100, 212;
+    --bs-link-hover-color: #{$tak-blue-strong};
+    --bs-link-hover-color-rgb: 17, 91, 204;
+    --bs-heading-color: #{$lt-head};
+    --bs-card-bg: #FFFFFF;
+    --bs-card-cap-bg: #{$lt-fog};
+    --bs-dropdown-bg: #FFFFFF;
+    --bs-dropdown-border-color: #{$lt-hairline};
+    --bs-dropdown-link-hover-bg: #{$lt-fog};
+    --bs-modal-bg: #FFFFFF;
+    --bs-modal-border-color: #{$lt-hairline};
+    --bs-popover-bg: #FFFFFF;
+    --bs-list-group-bg: #FFFFFF;
+    --bs-list-group-border-color: #{$lt-hairline};
+    --bs-form-control-bg: #FFFFFF;
+    --bs-table-striped-bg: rgba(13, 14, 16, .03);
+    --bs-white: #FFFFFF;
+    --bs-gray-100: #{$lt-paper};
+    --bs-gray-200: #{$lt-fog};
+    --bs-gray-300: #{$lt-hairline};
+    --bs-dropdown-link-active-bg: #{$lt-fog};
+    --bs-dropdown-link-active-color: #{$lt-head};
+    --bs-list-group-active-bg: #FFFFFF;
+    --bs-list-group-active-color: #{$lt-head};
+    --bs-list-group-active-border-color: #{$lt-hairline-hi};
+    --bs-nav-pills-link-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-bg: #{$tak-blue-strong};
+    --bs-pagination-active-border-color: #{$tak-blue-strong};
+    --bs-pagination-bg: #FFFFFF;
+    --bs-pagination-border-color: #{$lt-hairline};
+    --bs-pagination-hover-bg: #{$lt-fog};
+    --bs-focus-ring-color: rgba(40, 111, 225, .45);
+    --mds-focus-default: #{$tak-blue};
+}
+html:not([data-bs-theme="dark"]) {
+    body, #page, #page.drawers { background-color: $lt-paper; }
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url([[pix:theme_raptor|topo]]);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.035;  // Same visibility as dark mode
+        filter: grayscale(100%);  // Pure grey, no color
+        z-index: -1;
+        pointer-events: none;
+    }
+    #page-content, #region-main-box, #region-main { background-color: transparent; }
+    #page-header h1, #page-header .page-header-headings h1 { color: $lt-head; }
+    #page.drawers .main-inner { background-color: #FFFFFF; border: 1px solid $lt-hairline; border-radius: 4px; box-shadow: none; }
+    #page.drawers { gap: 12px; }
+    #page.drawers .drawer { margin-right: 0; }
+    .card, .modal-content, .dropdown-menu, .popover, .activity-item { box-shadow: none; background-color: #FFFFFF; border-color: $lt-hairline; }
+    .btn, .form-control, .form-select { box-shadow: none; }
+    .form-control, .form-select { background-color: #FFFFFF; border-color: $lt-field; color: $lt-text; }
+    .form-control::placeholder { color: $lt-muted; }
+    .form-control:focus, .form-select:focus { border-color: $tak-blue; }
+    .text-muted, .dimmed_text, .govern-meta, .govern-training figure figcaption, .govern-training figure.placeholder, .govern-training .ui { color: $lt-muted !important; }
+    .govern-training figure.placeholder { border-color: $lt-field; }
+    .bg-light, .bg-white { background-color: #FFFFFF !important; }
+    .bg-body-tertiary, .bg-body-secondary { background-color: $lt-fog !important; }
+    hr { border-color: $lt-hairline; opacity: 1; }
+
+    // Top bar and footer: light grey bands, 1 px hairline, a 2 px steel accent line on the inner edge. Dark text.
+    .navbar.fixed-top {
+        background-color: $lt-band !important; color: $lt-head; box-shadow: inset 0 -2px 0 $lt-edge;
+        --#{$prefix}navbar-color: #{$lt-text};
+        --#{$prefix}navbar-hover-color: #{$lt-head};
+        --#{$prefix}navbar-active-color: #{$lt-head};
+        --#{$prefix}nav-link-color: #{$lt-text};
+        --#{$prefix}nav-link-hover-color: #{$lt-head};
+        --mds-text-default: #{$lt-head};
+        --mds-text-subtle: #{$lt-text};
+        --mds-text-muted: #{$lt-muted};
+        --mds-bg-nav-pill-hover: #{rgba($rp-carbon, .07)};
+        --mds-bg-nav-pill-pressed: #{rgba($rp-carbon, .13)};
+        --mds-bg-nav-pill-selected: #{rgba($rp-carbon, .1)};
+        .navbar-toggler-icon { filter: none; }
+        .primary-navigation .navigation .nav-link, .primary-navigation .mds-nav-pill { color: $lt-text; &:hover, &:focus, &.active, &.mds-nav-pill--selected { color: $lt-head; } }
+        .icon, .popover-region-toggle, .usermenu .dropdown-toggle, .editmode-switch-form label, .btn-open, [data-toggler="drawers"], .navbar-toggler { color: $lt-head; }
+        .usermenu .login a { color: $tak-blue-strong; }
+        .divider { border-color: $lt-hairline-hi; }
+        .editmode-switch-form .form-check-input:not(:checked) { background-color: #FFFFFF; border-color: $lt-field; }
+        .dropdown-menu .icon, .popover-region-container .icon { color: inherit; }
+    }
+    .navbar .dropdown-toggle { color: $lt-head; }
+    #page-footer { background-color: $lt-band !important; border-top: 1px solid $lt-hairline-hi; box-shadow: inset 0 2px 0 $lt-edge; color: $lt-text; a { color: $tak-blue-strong; } }
+    .navbar:not(.fixed-top) { background-color: #FFFFFF !important; }
+
+    // Buttons: Blue (the guide's light Blue) with white text; secondary = white with a steel outline.
+    .btn-primary {
+        --bs-btn-color: #FFFFFF; --bs-btn-bg: #{$tak-blue}; --bs-btn-border-color: #{$tak-blue};
+        --bs-btn-hover-color: #FFFFFF; --bs-btn-hover-bg: #{$tak-blue-strong}; --bs-btn-hover-border-color: #{$tak-blue-strong};
+        --bs-btn-active-color: #FFFFFF; --bs-btn-active-bg: #{$tak-blue-strong}; --bs-btn-active-border-color: #{$tak-blue-strong};
+        --bs-btn-disabled-color: #FFFFFF; --bs-btn-disabled-bg: #{$tak-blue}; --bs-btn-disabled-border-color: #{$tak-blue};
+    }
+    .btn-secondary, .btn-outline-secondary {
+        --bs-btn-color: #{$lt-head}; --bs-btn-bg: #FFFFFF; --bs-btn-border-color: #{$lt-field};
+        --bs-btn-hover-color: #{$lt-head}; --bs-btn-hover-bg: #{$lt-fog}; --bs-btn-hover-border-color: #{$lt-head};
+        --bs-btn-active-color: #{$lt-head}; --bs-btn-active-bg: #{$lt-hairline}; --bs-btn-active-border-color: #{$lt-head};
+    }
+    .btn-outline-primary { --bs-btn-color: #{$lt-link}; --bs-btn-border-color: #{$tak-blue}; --bs-btn-hover-bg: #{$tak-blue}; --bs-btn-hover-border-color: #{$tak-blue}; --bs-btn-hover-color: #FFFFFF; --bs-btn-active-bg: #{$tak-blue-strong}; }
+    .btn-link { color: $lt-link; }
+    .form-check-input:checked { background-color: $tak-blue-strong; border-color: $tak-blue-strong; }
+    .form-check-input { border-color: $lt-field; }
+    .page-item.active .page-link { background-color: $tak-blue-strong; border-color: $tak-blue-strong; color: #FFFFFF; }
+    .dropdown-item.active, .dropdown-item:active { background-color: $lt-fog; color: $lt-head; }
+    .alert-info { color: $lt-text; background-color: #FFFFFF; border-color: $lt-hairline-hi; }
+
+    // Tables: Fog heads with dark uppercase labels and a hairline; no dark fill.
+    .generaltable thead th, .table thead th, table.flexible th.header { background: $lt-fog; color: $lt-text; border-bottom: 1px solid $lt-hairline-hi; }
+    .generaltable, .table { border-color: $lt-hairline; }
+
+    // Side menu (course index, block drawers): Fog with a hairline edge; the open item is white with a Blue left edge.
+    .drawer, .courseindex { background-color: $lt-fog; border: 1px solid $lt-hairline-hi; box-shadow: none; border-radius: 4px; }
+    .courseindex .courseindex-item.pageitem, .courseindex-item.pageitem, .list-group-item.active { background-color: #FFFFFF; color: $lt-head; border: 1px solid $lt-hairline-hi; border-left: 3px solid $tak-blue; }
+    .courseindex-item.pageitem *, .courseindex-item.pageitem a { color: $lt-head !important; }
+    .drawer .btn, .drawer-toggler .btn { background-color: #FFFFFF; color: $lt-head; border: 1px solid $lt-hairline-hi; &:hover { background-color: $lt-paper; } }
+
+    // Login: Black brand panel on the left as before; right side Paper with a white hairline card, sharp corners.
+    body.pagelayout-login #page, .pagelayout-login #page { background-color: $lt-paper; }
+    .pagelayout-login .login-layout-right { background-color: $lt-paper; }
+    .pagelayout-login .login-container {
+        background-color: #FFFFFF; border: 1px solid $lt-hairline; border-radius: 4px; padding: 1.5rem;
+        .text-secondary, .text-muted { color: $lt-muted !important; }
+    }
+    .pagelayout-login .login-form .login-input-wrapper .form-control,
+    .pagelayout-login .login-form .login-input-wrapper .form-control:hover,
+    .pagelayout-login .login-form .login-input-wrapper .form-control:focus { background-color: #FFFFFF; }
+
+    // Course landing hero, number tiles, slides and Present mode: light surfaces with a steel border and a Blue signal line. No dark blocks.
+    .rp-hero { color: $lt-head; background: #FFFFFF; border: 1px solid $lt-hairline-hi; border-left: 3px solid var(--rp-sig); .rp-hero-title { color: $lt-head; } }
+    .rp-stage { color: $lt-head; background: transparent; }  // Transparent to show topo through
+    .rp-nav { color: $lt-text; background: #FFFFFF; }
+    .rp-btn { color: $lt-head; &:hover { color: $lt-head; background: $lt-fog; } }
+    .rp-btn-gold, .rp-btn-gold:hover { color: #FFFFFF; background: $tak-blue; border-color: $tak-blue; }
+    .rp-btn-gold:hover { background: $tak-blue-strong; border-color: $tak-blue-strong; }
+    .rp-slide-in { h2, h3, h4, dt { color: $lt-head; } a { color: $lt-link; }
+        thead th { background: $lt-fog; color: $lt-text; border-bottom: 1px solid $lt-hairline-hi; }
+        .callout strong { color: $lt-head; } }
+    .rp-deck .rp-slide-in .callout strong { color: $lt-head !important; }
+    .rp-deck .rp-slide-in .callout { background: $lt-fog !important; }
+    .rp-card { background: #FFFFFF; border-color: $lt-hairline; &:hover { border-color: $tak-blue; } }
+    .rp-card-foot .rp-bar { background: $lt-hairline; }
+    .rp-num { background: $lt-fog; color: $lt-head; border: 1px solid $lt-hairline-hi; border-bottom: 2px solid var(--rp-sig); }
+    .rp-card-done .rp-num { background: $tak-success; color: #FFFFFF; border-color: $tak-success; }
+    .rp-hero, .rp-card { box-shadow: none; }
+    .govern-training aside.callout { background: $lt-fog; }
+    .govern-marking { background: #FFFFFF; border-color: $lt-field; }
+    .alert-success { color: #1F5E26; } .alert-danger { color: #A3254F; }
+
+    input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active, textarea:-webkit-autofill, select:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important; box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+        -webkit-text-fill-color: #{$lt-text} !important; caret-color: #{$lt-text};
+    }
+}
+
+// Full-width layouts (dashboard, admin, course lists): fill wide screens up to 1600px, centred, with the usual side padding.
+@include media-breakpoint-up(md) {
+    body:not(.pagelayout-standard):not(.limitedwidth) #page.drawers .main-inner { max-width: 1600px; margin-left: auto; margin-right: auto; }
+}
+// Plain lesson text keeps a readable measure; tables, cards, slides and tiles use the full width.
+.govern-training > p, .govern-training > ul, .govern-training > ol { max-width: 75ch; }
+
+// ── Lesson pages as slides: no flash of the raw text, no jump (owner 2026-12-05) ──────────────────────
+// Until the script has built the deck (body.rp-ready), the raw lesson text, the repeated page title and the course tabs are not rendered
+// (display: none, so the layout is already the final one); a CSS failsafe shows them after 2.5 s if the script never runs.
+// In slides mode the big title and the tabs stay out of the flow (the slide carries the title; a compact breadcrumb remains) and the
+// deck has a fixed height: top bar, breadcrumb, then stage + navigation centred in the rest of the window. No scrollIntoView needed.
+@keyframes rp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rp-failsafe { to { display: block; } }
+$rp-slides-scope: 'body.path-mod-page.rp-slides, body.path-mod-page:not(.editing):not(.rp-ready):has(#region-main .govern-training)';
+:is(#{$rp-slides-scope}) {
+    #page-header .page-context-header, #page-header .page-header-headings, .secondary-navigation, .activity-header, .modified { display: none !important; }
+    #page-header { margin-bottom: 0; }
+    #page.drawers .main-inner { margin-top: 8px; padding-top: 4px; padding-bottom: 12px; }
+    #region-main { padding-top: 0; }
+    .rp-deck { height: calc(100vh - 135px); min-height: 360px; }
+}
+body.path-mod-page:not(.editing):not(.rp-ready):has(#region-main .govern-training) #region-main .govern-training:not(.rp-deck) {
+    display: none; animation: rp-failsafe 0s 2.5s forwards;
+}
+body.rp-present .rp-deck { height: auto; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .rp-deck { animation: none; } }
+// Phones: the navigation always takes two rows (buttons, then tools) so its height never changes when the next lesson's name arrives;
+// more chrome above the deck (classification pill row, breadcrumb on two lines).
+@media (max-width: 700px) {
+    .rp-nav .rp-tools { width: 100%; margin-left: 0; justify-content: flex-end; }
+    .rp-nav .rp-btn-gold { flex: 1 1 0; min-width: 0; }
+    :is(#{$rp-slides-scope}) .rp-deck { height: calc(100vh - 205px); min-height: 420px; }
+    body.rp-present .rp-deck { height: auto; min-height: 0; }
+}
+// One-line breadcrumb above the stage (the stage must not be overlapped by a wrapped second line).
+:is(#{$rp-slides-scope}) {
+    .breadcrumb { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; li { overflow: hidden; text-overflow: ellipsis; min-width: 0; &:last-child { flex: 0 1 auto; } } }
+    #page-navbar { overflow: hidden; }
+}
+@media (max-width: 700px) { :is(#{$rp-slides-scope}) .drawer-toggler { display: none; } }
+body.rp-present.rp-slides .rp-deck { height: auto !important; min-height: 0 !important; }
+html:not([data-bs-theme="dark"]) {
+    .secondarynav-tabbar, .secondarynav-tabbar.navigation { background: transparent; }
+    .secondary-navigation, .secondarynav-tabbar { --mds-bg-nav-pill-selected: #{$lt-fog}; --mds-bg-nav-pill-hover: #{rgba($rp-carbon, .06)}; --mds-bg-nav-pill-pressed: #{rgba($rp-carbon, .12)}; }
+    .mds-nav-pill__indicator { background: $tak-blue; }
+    .mds-nav-pill--selected { background-color: $lt-fog; }
+}
+
+// ── BEGIN confirmation checks (kit 0.244.0) ───────────────────────────────────────────────────────────
+// A lesson's quick check (ungraded, nothing stored). Static HTML first; raptor.js turns it into large option buttons.
+// RAPTOR guide: sharp corners (2 px), steel hairlines, Blue only for the primary action, status colours for right / wrong.
+// Status colours follow the brand tokens (success, error); the words and icons say the result too, never colour alone.
+:root { --gt-ok: #2C8034; --gt-bad: #CB2C66; }
+[data-bs-theme="dark"] { --gt-ok: #67BB6B; --gt-bad: #F57597; }
+.govern-training .gt-check { border: 1px solid var(--rp-steel); border-radius: 2px; padding: 1rem 1.2rem; margin: 1rem 0; max-width: 62ch;
+    .gt-check-label { margin: 0 0 .5rem; font-size: .75em; letter-spacing: .12em; text-transform: uppercase; color: var(--rp-ash); }
+    .gt-check-q { font-weight: 600; font-size: 1.1em; p { margin: 0 0 .4em; } }
+    .gt-check-multi { margin: 0 0 .5em; font-size: .85em; color: var(--rp-ash); }
+    details { margin-top: .6rem; summary { cursor: pointer; } }
+    .gt-check-key { list-style: none; padding-left: 0; li { padding: .2em 0; } .gt-right > strong::before { content: "\2713  "; color: var(--gt-ok); } .gt-wrong > strong::before { content: "\2717  "; color: var(--gt-bad); } }
+}
+.rp-deck .gt-check { max-width: 68ch; background: transparent;
+    .gt-ui { display: grid; gap: .6em; margin: .8em 0 .4em; }
+    .gt-opt { display: flex; align-items: center; gap: .8em; width: 100%; min-height: 3rem; padding: .7em 1em; text-align: left; font: inherit; color: var(--rp-slide-text);
+        background: var(--rp-wash); border: 1px solid var(--rp-slide-line); border-radius: 2px; cursor: pointer;
+        &:hover:not(:disabled) { border-color: var(--rp-sig); background: var(--rp-wash-faint); }
+        &:focus-visible { outline: 3px solid var(--rp-ring); outline-offset: 2px; }
+        &:disabled { cursor: default; color: var(--rp-slide-text); opacity: 1; }
+        &[aria-checked="true"] { border-color: var(--rp-sig); box-shadow: inset 3px 0 0 var(--rp-sig); }
+        &.gt-is-right { border-color: var(--gt-ok); box-shadow: inset 3px 0 0 var(--gt-ok); }
+        &.gt-is-wrong { border-color: var(--gt-bad); box-shadow: inset 3px 0 0 var(--gt-bad); }
+        .gt-mark { flex: 0 0 1.15em; height: 1.15em; border: 2px solid var(--rp-slide-line); border-radius: 50%; position: relative; }
+        &[role="checkbox"] .gt-mark { border-radius: 2px; }
+        &[aria-checked="true"] .gt-mark { border-color: var(--rp-sig); background: var(--rp-sig); }
+        &.gt-is-right .gt-mark { border-color: var(--gt-ok); background: var(--gt-ok); }
+        &.gt-is-wrong .gt-mark { border-color: var(--gt-bad); background: var(--gt-bad); }
+    }
+    .gt-actions { display: flex; gap: .6em; margin-top: .4em; }
+    .gt-result:empty { display: none; }
+    .gt-result { margin-top: .8em; padding: .8em 1em; border-left: 3px solid var(--rp-slide-line); background: var(--rp-raise); border-radius: 2px; color: var(--rp-slide-text);
+        &.gt-ok { border-left-color: var(--gt-ok); } &.gt-bad { border-left-color: var(--gt-bad); }
+        > strong { display: block; } p { margin: .35em 0 0; }
+        &.gt-ok > strong { color: var(--gt-ok); } &.gt-bad > strong { color: var(--gt-bad); } }
+    .gt-check-hint summary { color: var(--rp-ash); }
+    .gt-check-label { color: var(--rp-ash); }
+}
+.rp-check-slide .rp-slide-in > .gt-check { margin-top: 0; border: 0; padding: 0; max-width: 68ch; }
+@media (max-width: 700px) { .rp-deck .gt-check .gt-opt { min-height: 3.2rem; } .rp-deck .gt-check .gt-actions .rp-btn { flex: 1 1 0; } }
+@media (prefers-reduced-motion: reduce) { .rp-deck .gt-check * { transition: none; } }
+// ── END confirmation checks ───────────────────────────────────────────────────────────────────────
+
+// Light top bar: the selected/hover nav pills ("Dashboard") get explicit colours, not only Moodle's --mds-* variables,
+// so they stay readable whatever the browser does with those variables.
+[data-bs-theme="light"] .navbar.fixed-top {
+    --mds-bg-nav-pill-hover: #DEE0E3;
+    --mds-bg-nav-pill-pressed: #D4D6DA;
+    --mds-bg-nav-pill-selected: #E9EAEC;
+    .primary-navigation .mds-nav-pill,
+    .primary-navigation .navigation .nav-link { background-color: transparent; color: #1B1D21; }
+    .primary-navigation .mds-nav-pill:hover,
+    .primary-navigation .navigation .nav-link:hover { background-color: #DEE0E3 !important; color: #0D0E10 !important; }
+    .primary-navigation .mds-nav-pill--selected,
+    .primary-navigation .navigation .nav-link.active { background-color: #E9EAEC !important; color: #0D0E10 !important; }
+    .primary-navigation .mds-nav-pill__indicator { background-color: #286FE1; }
+}
+
+// ── Kit player content in the deck (local_governtraining 0.7.0, theme 0.4.0) ───────────────────────────
+// gtplayer.css owns what is INSIDE a slide; the deck stays the frame. Our own rules above keep working when the player is absent.
+// A cut page's section.gt-slide has its own padding and height (for the builder's stage): the frame pads, so reset them.
+.rp-deck .rp-slide-in > .gt-slide { padding: 0; height: auto; overflow: visible; }
+// A scene slide: the drawing takes the room that is left (the stage is one laptop screen: no kicker, tighter padding), the beat bar sits under it.
+.rp-scene-slide .rp-slide-in { padding-top: 1rem; padding-bottom: 1rem;
+    > .rp-kicker { display: none; }
+    > .gt-slide { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: 0;
+        > .gt-slide-title { font-size: 1.45em; margin-bottom: .35em; flex: 0 0 auto; }
+        // The kit's player lays a scene out as a grid (picture left, caption and beat buttons right, gtplayer.css);
+        // the deck only gives it the height left under the slide title, and the picture fills that height.
+        > .gt-scene { flex: 1 1 auto; min-height: 0; margin: 0; grid-template-rows: auto auto 1fr;
+            > .gt-canvas { height: 100%; min-height: 0; aspect-ratio: auto; align-self: stretch; } } } }
+// Without the player its stylesheet is missing too, and a scene's SVG would draw as black blocks: the numbered beats (text) are shown instead.
+.rp-deck:not(.rp-player) .gt-scene svg.gt-canvas { display: none; }
