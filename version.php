@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_raptor';
-$plugin->version   = 2026120612;  // Hidden classification plugin pill
-$plugin->release   = '0.4.5';
+$plugin->version   = 2026120613;  // Fixed CSS compilation (removed html:: and :has())
+$plugin->release   = '0.4.6';
 $plugin->requires  = 2026100200;     // Moodle 5.3.
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->dependencies = ['theme_boost' => 2026100500];

@@ -33,7 +33,7 @@ body::before {
 }
 
 // RAPTOR brand (guide 0.3): Ink page, Navy bands with a 1 px steel edge, bright Blue only for buttons, links and focus.
-// No gold. Corners 0-4 px. Heavy capitals only on page titles, section labels and table heads (never buttons or menus).
+// No gold. Corners 8px for cards/modals, 4px for buttons/inputs. Heavy capitals only on page titles, section labels and table heads (never buttons or menus).
 
 // Brand tokens as CSS variables; light values are the guide's fixed palette, dark values override below.
 :root {
@@ -400,6 +400,64 @@ body.lc-strip {
 body nav.navbar.fixed-top {
     top: 0 !important;
 }
+// Moodle course cards with color backgrounds (dashboard and course overview)
+[data-bs-theme="dark"] {
+    .coursebox, .course-listitem, .course-summaryitem {
+        background: rgba(13, 14, 16, 0.6) !important;
+        border: 1px solid var(--rp-steel);
+        border-radius: 8px;
+        padding: 1rem;
+        transition: all 100ms linear;
+
+        &:hover {
+            background: rgba(13, 14, 16, 0.8) !important;
+            border-color: var(--rp-accent);
+        }
+    }
+
+    // Activity/module cards in course view
+    .activity-item, .activity {
+        background: rgba(13, 14, 16, 0.5);
+        border: 1px solid var(--rp-steel);
+        border-radius: 8px;
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+
+        &:hover {
+            background: rgba(13, 14, 16, 0.7);
+            border-color: var(--rp-accent);
+        }
+    }
+}
+
+html:not([data-bs-theme="dark"]) {
+    .coursebox, .course-listitem, .course-summaryitem {
+        background: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid $lt-field;
+        border-radius: 8px;
+        padding: 1rem;
+        transition: all 100ms linear;
+
+        &:hover {
+            background: rgba(248, 249, 250, 0.95) !important;
+            border-color: var(--rp-accent);
+        }
+    }
+
+    .activity-item, .activity {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid $lt-field;
+        border-radius: 8px;
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+
+        &:hover {
+            background: rgba(248, 249, 250, 0.9);
+            border-color: var(--rp-accent);
+        }
+    }
+}
+
 // Hide empty section 0 (General) in GOVERN² training courses
 .format-topics .section.main#section-0:not(:has(.activity)) {
     display: none;
@@ -551,9 +609,9 @@ body.path-course-view.rp-tiles { #region-main .course-content, #collapsible-all,
     .rp-btn { display: inline-block; font-size: 1rem; padding: .7rem 1.4rem; }
     .rp-hero-next { margin-left: .9rem; color: var(--rp-ash); } }
 .rp-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
-.rp-card { display: flex; flex-direction: column; border: 1px solid var(--bs-border-color); border-radius: 4px; padding: 1.25rem;
-    background: var(--rp-card); transition: border-color .12s linear;
-    &:hover { border-color: var(--rp-accent); }
+.rp-card { display: flex; flex-direction: column; border: 1px solid var(--bs-border-color); border-radius: 8px; padding: 1.25rem;
+    background: var(--rp-card); transition: border-color .12s linear, background .12s linear;
+    &:hover { border-color: var(--rp-accent); background: var(--rp-card-hover, var(--rp-card)); }
     h3 { font-size: 1.1rem; font-weight: 700; margin: .75rem 0; }
     ul { list-style: none; padding: 0; margin: 0 0 1rem; flex: 1; }
     li { padding: .2rem 0 .2rem 1.4rem; position: relative; }
