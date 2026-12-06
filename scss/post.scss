@@ -11,7 +11,7 @@
 
 // The design system has its own font variable; point it at Inter too.
 :root {
-    --mds-font-family-base: #{inspect($font-family-sans-serif)};
+    --mds-font-family-base: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 // Topo texture background on ALL pages (light and dark theme) - light grey, no blue tint
